@@ -1,683 +1,761 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Claude Master Learning Book</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Claude Learning Book</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #F5F1E8;
-    --surface: #FBF8F1;
-    --surface-2: #F0EBDD;
-    --ink: #1A1815;
-    --ink-2: #5A5550;
-    --ink-3: #8F8A83;
-    --line: #E5DFD2;
-    --line-2: #D6CFBE;
-    --accent: #CC785C;
-    --accent-soft: #F0D9CE;
-    --accent-ink: #6B3520;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  button { font-family: inherit; cursor: pointer; }
-  .container { max-width: 760px; margin: 0 auto; padding: 24px 20px 80px; }
+:root{
+  --bg:#F5F1E8;--surface:#FBF8F1;--ink:#1A1815;--ink-2:#5A5550;--ink-3:#9E9890;
+  --line:#E5DFD2;--line-2:#D6CFBE;--accent:#CC785C;--accent-soft:#F0D9CE;--accent-ink:#6B3520;
+  --f:#2D7D46;--f-soft:#E8F5ED;--b:#1A65B0;--b-soft:#E6F0FA;--a:#6B3DB5;--a-soft:#F0E8FA;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:inherit;} button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 80px;}
 
-  /* Language toggle */
-  .lang-bar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
-  .lang-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-  .lang-btn { padding: 5px 12px; border: 0; background: transparent; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--ink-3); cursor: pointer; transition: all 0.15s ease; }
-  .lang-btn.active { background: var(--ink); color: var(--bg); }
+.lang-bar{display:flex;justify-content:flex-end;margin-bottom:16px;}
+.lang-toggle{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;}
+.lang-btn{padding:5px 14px;border:0;background:transparent;border-radius:999px;font-size:12px;font-weight:500;color:var(--ink-3);}
+.lang-btn.active{background:var(--ink);color:var(--bg);}
 
-  /* Hero */
-  .hero { margin-bottom: 28px; }
-  .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 12px; }
-  h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: clamp(34px, 6.5vw, 52px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; color: var(--ink); }
-  h1 .em { font-style: italic; color: var(--accent); }
-  .lede { font-size: 17px; color: var(--ink-2); margin: 0; max-width: 540px; }
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-ink);margin:0 0 12px;}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(34px,6.5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;}
+h1 .em{font-style:italic;color:var(--accent);}
+.lede{font-size:17px;color:var(--ink-2);margin:0 0 28px;max-width:540px;}
 
-  /* Tabs */
-  .tabs { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin-bottom: 32px; }
-  .tab { flex: 1; padding: 10px 16px; background: transparent; border: 0; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--ink-2); cursor: pointer; transition: all 0.15s ease; display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .tab.active { background: var(--ink); color: var(--bg); }
-  .tab svg { width: 15px; height: 15px; stroke: currentColor; }
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:32px;}
+.tab{flex:1;padding:10px 16px;background:transparent;border:0;border-radius:9px;font-size:14px;font-weight:500;color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s;}
+.tab.active{background:var(--ink);color:var(--bg);}
+.tab svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.view{display:none;}.view.active{display:block;}
 
-  .view { display: none; }
-  .view.active { display: block; }
+.sh{display:flex;align-items:center;gap:10px;margin:0 0 6px;}
+.sh h2{font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:500;margin:0;letter-spacing:-.01em;}
+.sh-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;}
+.sh-sub{font-size:14px;color:var(--ink-3);margin:0 0 22px 18px;}
 
-  /* Section heads */
-  .section-head { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
-  .section-head h2 { font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 500; margin: 0; color: var(--ink); letter-spacing: -0.01em; }
-  .section-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
-  .section-sub { font-size: 14px; color: var(--ink-3); margin: -8px 0 22px 18px; }
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+.leg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);}
+.ld{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.ld-f{background:var(--f);}.ld-b{background:var(--b);}.ld-a{background:var(--a);}
 
-  /* Week modules */
-  .weeks { display: flex; flex-direction: column; gap: 10px; }
-  .week-mod { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: border-color 0.2s ease; }
-  .week-mod:hover { border-color: var(--line-2); }
-  .week-mod.open { border-color: var(--accent); }
-  .week-head { width: 100%; background: transparent; border: 0; padding: 18px 20px; display: flex; align-items: center; gap: 16px; text-align: left; }
-  .week-badge { background: var(--bg); color: var(--ink-2); font-size: 11px; font-weight: 500; letter-spacing: 1px; padding: 6px 10px; border-radius: 6px; flex-shrink: 0; }
-  .week-mod.open .week-badge { background: var(--accent); color: var(--surface); }
-  .week-titles { flex: 1; min-width: 0; }
-  .week-course { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 500; margin: 0; color: var(--ink); letter-spacing: -0.01em; }
-  .week-hint { font-size: 13px; color: var(--ink-3); margin: 2px 0 0; }
-  .chev { color: var(--ink-3); transition: transform 0.25s ease; flex-shrink: 0; width: 20px; height: 20px; }
-  .week-mod.open .chev { transform: rotate(180deg); color: var(--accent); }
+/* week modules */
+.weeks{display:flex;flex-direction:column;gap:10px;}
+.wmod{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s;}
+.wmod:hover{border-color:var(--line-2);}.wmod.open{border-color:var(--accent);}
+.whead{width:100%;background:transparent;border:0;padding:18px 20px;display:flex;align-items:center;gap:14px;text-align:left;}
+.wbadge{background:var(--bg);color:var(--ink-2);font-size:11px;font-weight:500;letter-spacing:1px;padding:6px 10px;border-radius:6px;flex-shrink:0;transition:all .2s;}
+.wmod.open .wbadge{background:var(--accent);color:#fff;}
+.wtitles{flex:1;min-width:0;}
+.wconcept{font-family:'Fraunces',Georgia,serif;font-size:18px;font-weight:500;margin:0;letter-spacing:-.01em;}
+.whint{font-size:13px;color:var(--ink-3);margin:2px 0 0;}
+.chev{color:var(--ink-3);transition:transform .25s;flex-shrink:0;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.wmod.open .chev{transform:rotate(180deg);color:var(--accent);}
+.wbody{display:none;padding:0 20px 24px;}.wmod.open .wbody{display:block;}
+.wdiv{height:1px;background:var(--line);margin:0 0 18px;}
+.slabel{font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px;}
+.wdesc{font-size:15px;color:var(--ink);line-height:1.65;margin:0 0 20px;}
+.tklist{margin:0 0 20px;padding:0;list-style:none;}
+.tkitem{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.55;}
+.tkitem:last-child{border-bottom:0;}
+.tknum{font-family:'Fraunces',Georgia,serif;font-size:15px;font-weight:500;color:var(--accent);flex-shrink:0;}
+.wout{background:var(--accent-soft);border-radius:10px;padding:14px 16px;margin-bottom:20px;}
+.wout-l{font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--accent-ink);margin:0 0 4px;}
+.wout-t{font-size:14px;color:var(--accent-ink);margin:0;line-height:1.55;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:all .15s;}
+.chip:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);}
 
-  .week-body { display: none; padding: 0 20px 22px; }
-  .week-mod.open .week-body { display: block; }
-  .week-divider { height: 1px; background: var(--line); margin: 0 0 18px; }
+/* side quest */
+.sq{padding:14px 16px;border-top:1px dashed var(--line);background:var(--bg);border-radius:0 0 10px 10px;margin:0 -4px -4px;}
+.sq-label{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-3);margin:0 0 4px;display:flex;align-items:center;gap:5px;}
+.sq-label::before{content:"⚔";font-size:11px;}
+.sq-course{font-size:12px;color:var(--ink-2);margin:0 0 10px;}
+.sq-cta{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--ink-3);padding:6px 12px;border:1px solid var(--line-2);border-radius:8px;font-size:12px;font-weight:500;text-decoration:none;transition:all .15s;}
+.sq-cta:hover{background:var(--surface);color:var(--ink);border-color:var(--line-2);}
+.sq-cta svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 
-  .week-section-label { font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
-  .week-desc { font-size: 15px; color: var(--ink); line-height: 1.65; margin: 0 0 20px; }
+/* glossary */
+.controls{margin-bottom:16px;}
+.search-wrap{position:relative;margin-bottom:14px;}
+.search{width:100%;padding:13px 16px 13px 44px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);font-family:inherit;font-size:15px;color:var(--ink);}
+.search:focus{outline:none;border-color:var(--accent);}
+.search::placeholder{color:var(--ink-3);}
+.sicon{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--ink-3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
+.fg{margin-bottom:10px;}
+.fl{font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px;}
+.pills{display:flex;flex-wrap:wrap;gap:6px;}
+#pills-wk{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none;}
+#pills-wk::-webkit-scrollbar{display:none;}
+.pill{padding:6px 14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:all .15s;white-space:nowrap;flex-shrink:0;}
+.pill:hover{border-color:var(--line-2);color:var(--ink);}
+.pill.a0{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+.pill.af{background:var(--f);border-color:var(--f);color:#fff;}
+.pill.ab{background:var(--b);border-color:var(--b);color:#fff;}
+.pill.aa{background:var(--a);border-color:var(--a);color:#fff;}
+.pill.aw{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+.gcount{font-size:13px;color:var(--ink-3);margin:0 0 14px;}
 
-  /* Takeaways */
-  .takeaways { margin: 0 0 20px; padding: 0; list-style: none; }
-  .takeaway { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; color: var(--ink); line-height: 1.55; }
-  .takeaway:last-child { border-bottom: 0; }
-  .takeaway-num { font-family: 'Fraunces', Georgia, serif; font-size: 15px; font-weight: 500; color: var(--accent); flex-shrink: 0; font-feature-settings: "tnum"; }
+/* cards */
+.cards{display:grid;grid-template-columns:1fr;gap:10px;}
+@media(min-width:600px){.cards{grid-template-columns:1fr 1fr;}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;scroll-margin-top:20px;transition:border-color .3s,background .3s;}
+.card.flash{border-color:var(--accent);background:var(--accent-soft);}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;}
+.ctitle{font-family:'Fraunces',Georgia,serif;font-size:15px;font-weight:500;margin:0;line-height:1.25;}
+.cbadges{display:flex;flex-direction:column;gap:3px;align-items:flex-end;flex-shrink:0;}
+.cwk{font-size:9px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:#fff;background:var(--ink);padding:3px 7px;border-radius:999px;white-space:nowrap;}
+.clv{font-size:9px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap;}
+.clv.foundation{background:var(--f-soft);color:var(--f);}
+.clv.builder{background:var(--b-soft);color:var(--b);}
+.clv.advanced{background:var(--a-soft);color:var(--a);}
+.celi{font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 0 8px;flex:1;}
+.cexbtn{border:0;background:transparent;padding:0;font-size:12px;color:var(--ink-3);cursor:pointer;font-family:inherit;text-align:left;margin-bottom:6px;display:flex;align-items:center;gap:4px;}
+.cexbtn:hover{color:var(--accent-ink);}
+.cex{font-size:12.5px;color:var(--ink-2);background:var(--bg);border-radius:8px;padding:10px 12px;margin-bottom:10px;line-height:1.55;display:none;border-left:2px solid var(--accent);font-style:italic;}
+.cex.open{display:block;}
+.csrc{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--accent-ink);text-decoration:none;padding:5px 10px;background:var(--accent-soft);border-radius:6px;font-weight:500;align-self:flex-start;transition:opacity .15s;}
+.csrc:hover{opacity:.85;}
+.csrc svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--ink-3);}
 
-  /* Output */
-  .week-output { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; }
-  .week-output-label { font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 4px; }
-  .week-output-text { font-size: 14px; color: var(--accent-ink); margin: 0; line-height: 1.55; }
+.foot{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3);text-align:center;}
+.foot a{color:var(--accent-ink);text-decoration:none;font-weight:500;}
 
-  /* Terms in week */
-  .term-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; }
-  .term-chip { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: var(--ink-2); cursor: pointer; transition: all 0.15s ease; font-family: inherit; }
-  .term-chip:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
-
-  /* Fallback CTA */
-  .week-fallback { margin-top: 8px; padding-top: 14px; border-top: 1px dashed var(--line); }
-  .week-fallback-text { font-size: 13px; color: var(--ink-3); margin: 0 0 10px; }
-  .week-cta { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--accent-ink); padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; transition: all 0.15s ease; }
-  .week-cta:hover { background: var(--accent-soft); border-color: var(--accent); }
-  .week-cta svg { width: 12px; height: 12px; stroke: currentColor; }
-
-  /* Glossary controls */
-  .controls { margin-bottom: 20px; }
-  .search-wrap { position: relative; margin-bottom: 14px; }
-  .search { width: 100%; padding: 14px 16px 14px 44px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); font-family: inherit; font-size: 15px; color: var(--ink); transition: border-color 0.15s ease; }
-  .search:focus { outline: none; border-color: var(--accent); }
-  .search::placeholder { color: var(--ink-3); }
-  .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--ink-3); pointer-events: none; }
-  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pill { padding: 6px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--ink-2); cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
-  .pill:hover { border-color: var(--line-2); color: var(--ink); }
-  .pill.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-
-  .count { font-size: 13px; color: var(--ink-3); margin: 18px 0 14px; font-feature-settings: "tnum"; }
-
-  /* Compact glossary cards — 2-column grid */
-  .cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; scroll-margin-top: 20px; transition: all 0.3s ease; display: flex; flex-direction: column; }
-  .card:hover { border-color: var(--line-2); }
-  .card.flash { border-color: var(--accent); background: var(--accent-soft); }
-  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-  .card-title { font-family: 'Fraunces', Georgia, serif; font-size: 16px; font-weight: 500; margin: 0; color: var(--ink); letter-spacing: -0.01em; line-height: 1.25; }
-  .card-week { font-size: 9px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: var(--surface); background: var(--ink); padding: 3px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; align-self: flex-start; margin-top: 2px; }
-  .card-eli5 { font-size: 13px; color: var(--ink-2); line-height: 1.55; margin: 0 0 10px; flex: 1; }
-  .card-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--accent-ink); text-decoration: none; padding: 5px 10px; background: var(--accent-soft); border-radius: 6px; transition: opacity 0.15s ease; font-weight: 500; align-self: flex-start; }
-  .card-link:hover { opacity: 0.85; }
-  .card-link svg { width: 11px; height: 11px; stroke: currentColor; }
-
-  .empty { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--ink-3); }
-  .empty svg { width: 32px; height: 32px; stroke: var(--ink-3); margin-bottom: 8px; }
-
-  .foot { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); text-align: center; }
-  .foot a { color: var(--accent-ink); text-decoration: none; font-weight: 500; }
-
-  @media (max-width: 600px) {
-    .container { padding: 20px 16px 60px; }
-    .week-head { padding: 16px 16px; }
-    .week-body { padding: 0 16px 18px; }
-    .tab { font-size: 13px; padding: 9px 12px; }
-  }
+@media(max-width:600px){.wrap{padding:20px 16px 60px;}.whead{padding:16px;}.wbody{padding:0 16px 20px;}.tab{font-size:13px;padding:9px 10px;}}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
 
-  <div class="lang-bar">
-    <div class="lang-toggle">
-      <button class="lang-btn active" id="lang-en" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" id="lang-id" onclick="setLang('id')">ID</button>
+<div class="lang-bar">
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="lg-en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" id="lg-id" onclick="setLang('id')">ID</button>
+  </div>
+</div>
+
+<header>
+  <p class="eyebrow" id="t-ey"></p>
+  <h1 id="t-h1"></h1>
+  <p class="lede" id="t-lede"></p>
+</header>
+
+<div class="tabs">
+  <button class="tab active" id="tab-path" onclick="setTab('path')">
+    <svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+    <span id="t-tp"></span>
+  </button>
+  <button class="tab" id="tab-gloss" onclick="setTab('gloss')">
+    <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    <span id="t-tg"></span>
+  </button>
+</div>
+
+<div class="view active" id="view-path">
+  <div class="sh"><span class="sh-dot"></span><h2 id="t-ph"></h2></div>
+  <p class="sh-sub" id="t-ps"></p>
+  <div class="legend">
+    <div class="leg"><div class="ld ld-f"></div><span id="t-lf"></span></div>
+    <div class="leg"><div class="ld ld-b"></div><span id="t-lb"></span></div>
+    <div class="leg"><div class="ld ld-a"></div><span id="t-la"></span></div>
+  </div>
+  <div class="weeks" id="weeks"></div>
+</div>
+
+<div class="view" id="view-gloss">
+  <div class="sh"><span class="sh-dot"></span><h2 id="t-gh"></h2></div>
+  <p class="sh-sub" id="t-gs"></p>
+  <div class="controls">
+    <div class="search-wrap">
+      <svg class="sicon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search" id="q" type="text"/>
     </div>
+    <div class="fg"><p class="fl" id="t-fl"></p><div class="pills" id="pills-lv"></div></div>
+    <div class="fg"><p class="fl" id="t-fw"></p><div class="pills" id="pills-wk"></div></div>
   </div>
+  <p class="gcount" id="gcount"></p>
+  <div class="cards" id="cards"></div>
+</div>
 
-  <header class="hero">
-    <p class="eyebrow" id="t-eyebrow">Master learning book</p>
-    <h1 id="t-title"></h1>
-    <p class="lede" id="t-lede"></p>
-  </header>
-
-  <div class="tabs">
-    <button class="tab active" id="tab-path" onclick="setTab('path')">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
-      <span id="t-tab-path">Path</span>
-    </button>
-    <button class="tab" id="tab-glossary" onclick="setTab('glossary')">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span id="t-tab-glossary">Glossary</span>
-    </button>
-  </div>
-
-  <div class="view active" id="view-path">
-    <div class="section-head"><span class="section-dot"></span><h2 id="t-path-h">Your 6-week path</h2></div>
-    <p class="section-sub" id="t-path-sub">Tap a week to see what you'll learn and the terms you'll meet.</p>
-    <div class="weeks" id="weeks"></div>
-  </div>
-
-  <div class="view" id="view-glossary">
-    <div class="section-head"><span class="section-dot"></span><h2 id="t-gloss-h">The glossary</h2></div>
-    <p class="section-sub" id="t-gloss-sub">42 terms, each tagged by the week you'll learn it.</p>
-    <div class="controls">
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" class="search" id="q" />
-      </div>
-      <div class="pills" id="pills"></div>
-    </div>
-    <p class="count" id="count"></p>
-    <div class="cards" id="cards"></div>
-  </div>
-
-  <footer class="foot">
-    <span id="t-foot1">Every link points to an official Anthropic source.</span><br>
-    <span id="t-foot2">Start your courses at</span> <a href="https://anthropic.skilljar.com" target="_blank" rel="noopener">anthropic.skilljar.com</a>.
-  </footer>
-
+<footer class="foot">
+  <span id="t-f1"></span><br>
+  <span id="t-f2"></span> <a href="https://anthropic.skilljar.com" target="_blank" rel="noopener">anthropic.skilljar.com</a>.
+</footer>
 </div>
 
 <script>
-const i18n = {
-  en: {
-    eyebrow: "Master learning book",
-    title: ["Everything about ", "Claude", ", in plain words."],
-    lede: "A free 6-week learning path with every term explained simply and linked to an official Anthropic source.",
-    tabPath: "Path",
-    tabGloss: "Glossary",
-    pathH: "Your 6-week path",
-    pathSub: "Tap a week to see the synthesis, takeaways, and terms you'll meet.",
-    glossH: "The glossary",
-    glossSub: "42 terms, each tagged by the week you'll learn it.",
-    learn: "What you'll learn",
-    takeaways: "Key takeaways",
-    output: "Your applied output",
-    terms: "Terms you'll meet",
-    fallbackText: "Want the full lessons, exercises, and certificate?",
-    cta: "Take the official course",
-    searchPlaceholder: "Search any term — MCP, hooks, plan mode, opus...",
-    filterAll: "All",
-    filterWeek: "Week",
-    filterAlways: "Always",
-    term: "term",
-    terms2: "terms",
-    noMatch: "No terms match. Try another search.",
-    readSrc: "Source",
-    foot1: "Every link points to an official Anthropic source.",
-    foot2: "Start your courses at"
+const S={
+  en:{
+    ey:"Independent learning guide",
+    h1:["Everything about ","Claude",", without the jargon."],
+    lede:"A standalone 6-week guide — synthesized from official sources, written for real people. No fluff, no promotional copy.",
+    tp:"Path",tg:"Glossary",
+    ph:"The 6-week path",ps:"Tap any week to read the guide. Courses are optional — listed at the bottom of each week as a side quest.",
+    lf:"🟢 Foundation — start here",lb:"🔵 Builder — weeks 3–4",la:"🟣 Advanced — weeks 5–6",
+    gh:"Glossary",gs:"61 terms across the AI and Claude ecosystem — explained simply, linked to official sources.",
+    learn:"What this week is about",tks:"Key ideas",outp:"Try this",terms:"Terms you'll meet",
+    sq:"Side quest",sqsub:"Want full exercises, assessments, and a free certificate?",sqcta:"Go deeper via official course",
+    fl:"Filter by level",fw:"Filter by week",
+    all:"All",foundation:"Foundation",builder:"Builder",advanced:"Advanced",always:"Always",week:"Week",
+    ex:"↓ See example",hex:"↑ Hide",src:"Source",
+    tm:"term",tms:"terms",none:"No terms match.",
+    f1:"Every source link points to official Anthropic documentation.",f2:"Full course catalog at"
   },
-  id: {
-    eyebrow: "Buku panduan belajar",
-    title: ["Semua tentang ", "Claude", ", dalam kata sederhana."],
-    lede: "Jalur belajar gratis 6 minggu, setiap istilah dijelaskan sederhana dan terhubung ke sumber resmi Anthropic.",
-    tabPath: "Jalur",
-    tabGloss: "Glosarium",
-    pathH: "Jalur 6 minggu kamu",
-    pathSub: "Ketuk minggu mana saja untuk lihat sintesis, takeaways, dan istilah yang kamu temui.",
-    glossH: "Glosarium",
-    glossSub: "42 istilah, masing-masing ditandai minggu pembelajarannya.",
-    learn: "Yang akan kamu pelajari",
-    takeaways: "Inti pembelajaran",
-    output: "Output yang kamu hasilkan",
-    terms: "Istilah yang kamu temui",
-    fallbackText: "Mau materi lengkap, latihan, dan sertifikatnya?",
-    cta: "Ikuti kursus resminya",
-    searchPlaceholder: "Cari istilah apa saja — MCP, hooks, plan mode, opus...",
-    filterAll: "Semua",
-    filterWeek: "Minggu",
-    filterAlways: "Selalu",
-    term: "istilah",
-    terms2: "istilah",
-    noMatch: "Tidak ada istilah yang cocok. Coba kata kunci lain.",
-    readSrc: "Sumber",
-    foot1: "Setiap link mengarah ke sumber resmi Anthropic.",
-    foot2: "Mulai kursus kamu di"
+  id:{
+    ey:"Panduan belajar mandiri",
+    h1:["Semua tentang ","Claude",", tanpa jargon."],
+    lede:"Panduan 6 minggu yang berdiri sendiri — disintesis dari sumber resmi, ditulis untuk orang nyata. Tanpa basa-basi.",
+    tp:"Jalur",tg:"Glosarium",
+    ph:"Jalur 6 minggu",ps:"Ketuk minggu mana saja untuk baca panduan. Kursus bersifat opsional — tercantum di bawah setiap minggu sebagai side quest.",
+    lf:"🟢 Dasar — mulai di sini",lb:"🔵 Pembangun — minggu 3–4",la:"🟣 Lanjutan — minggu 5–6",
+    gh:"Glosarium",gs:"61 istilah dari ekosistem AI dan Claude — dijelaskan sederhana, ditautkan ke sumber resmi.",
+    learn:"Tentang minggu ini",tks:"Inti pembelajaran",outp:"Coba ini",terms:"Istilah yang kamu temui",
+    sq:"Side quest",sqsub:"Mau latihan lengkap, penilaian, dan sertifikat gratis?",sqcta:"Pelajari lebih dalam via kursus resmi",
+    fl:"Filter level",fw:"Filter minggu",
+    all:"Semua",foundation:"Dasar",builder:"Pembangun",advanced:"Lanjutan",always:"Selalu",week:"Minggu",
+    ex:"↓ Lihat contoh",hex:"↑ Sembunyikan",src:"Sumber",
+    tm:"istilah",tms:"istilah",none:"Tidak ada istilah yang cocok.",
+    f1:"Setiap link sumber mengarah ke dokumentasi resmi Anthropic.",f2:"Katalog kursus lengkap di"
   }
 };
 
-const weeks = [
-  {
-    n: 1,
-    course: "Claude 101",
-    hint: { en: "Foundations — what Claude is, how to use it", id: "Dasar — apa itu Claude dan cara pakainya" },
-    desc: {
-      en: "Learn what Claude is, how the chat interface works, which model to pick for which task, and how to write prompts that get great answers. This is the bedrock everything else builds on.",
-      id: "Pelajari apa itu Claude, cara kerja chat interface-nya, pilih model yang tepat untuk tiap tugas, dan cara menulis prompt yang menghasilkan jawaban bagus. Ini fondasi semua materi berikutnya."
-    },
-    takeaways: {
-      en: [
-        "Pick the right model for the task — Opus for hard reasoning, Sonnet for default work, Haiku for speed and volume.",
-        "Better prompts equal better answers. Be specific, give context, show examples of what good looks like.",
-        "Treat Claude as a thinking partner, not a search engine. Iterate through dialogue.",
-        "Use Projects to keep ongoing work organized and give Claude persistent context.",
-        "Claude can analyze documents, images, and code. Use Claude Desktop to connect to your local files."
-      ],
-      id: [
-        "Pilih model yang tepat untuk tugasnya — Opus untuk reasoning berat, Sonnet untuk kerja sehari-hari, Haiku untuk kecepatan dan volume.",
-        "Prompt yang lebih jelas berarti jawaban yang lebih baik. Spesifik, beri konteks, kasih contoh seperti apa hasil yang bagus.",
-        "Treat Claude sebagai partner berpikir, bukan mesin pencari. Iterasi lewat dialog.",
-        "Pakai Projects buat menjaga pekerjaan berkelanjutan tetap rapi dan kasih Claude konteks yang persistent.",
-        "Claude bisa menganalisis dokumen, gambar, dan kode. Pakai Claude Desktop untuk konek ke file lokal kamu."
-      ]
-    },
-    output: {
-      en: "Rebuild one current work task using Claude. Document the before vs after.",
-      id: "Bangun ulang satu tugas kerjaan pakai Claude. Catat perbandingan sebelum vs sesudah."
-    },
-    url: "https://anthropic.skilljar.com/claude-101"
-  },
-  {
-    n: 2,
-    course: "AI Fluency: Framework & Foundations",
-    hint: { en: "The 4D Framework for working with AI", id: "Framework 4D untuk bekerja bersama AI" },
-    desc: {
-      en: "Move beyond 'I use AI sometimes' into 'I think with AI.' The course teaches the 4D Framework — four interconnected competencies for effective, efficient, ethical, and safe AI collaboration. Most underrated course for strategists.",
-      id: "Lompat dari 'sesekali pakai AI' jadi 'berpikir bareng AI.' Kursus ini ngajarin 4D Framework — empat kompetensi terhubung untuk kolaborasi AI yang efektif, efisien, etis, dan aman. Kursus paling underrated buat strategist."
-    },
-    takeaways: {
-      en: [
-        "The 4D Framework: Delegation (what to hand off), Description (how to ask), Discernment (judging output), Diligence (responsible use).",
-        "Three modes of AI work: Automation (AI does it), Augmentation (you and AI together), Agency (AI acts toward goals).",
-        "Fluency is sustained skill, not just AI literacy. The framework lasts beyond any single tool or model.",
-        "Mental model: Claude predicts the next token based on patterns. That's why context matters so much.",
-        "Ethical use is built into the skillset, not a separate checklist tacked on at the end."
-      ],
-      id: [
-        "Framework 4D: Delegation (apa yang dilimpahkan), Description (cara minta), Discernment (menilai output), Diligence (pakai dengan bertanggung jawab).",
-        "Tiga mode kerja AI: Automation (AI ngerjain sendiri), Augmentation (kamu dan AI bareng), Agency (AI bertindak menuju tujuan).",
-        "Fluency itu skill yang berkelanjutan, bukan sekadar AI literacy. Framework-nya tetap berguna meski tool atau model berubah.",
-        "Mental model: Claude memprediksi token berikutnya berdasarkan pola. Itu kenapa konteks itu penting banget.",
-        "Pakai yang etis sudah jadi bagian dari skill-nya, bukan checklist terpisah yang ditempel di akhir."
-      ]
-    },
-    output: {
-      en: "Write a 1-page POV: 'How I collaborate with AI as a strategist.' Post-ready.",
-      id: "Tulis POV 1 halaman: 'Cara saya kolaborasi dengan AI sebagai strategist.' Siap posting."
-    },
-    url: "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
-  },
-  {
-    n: 3,
-    course: "Claude Code 101",
-    hint: { en: "Install, configure, and ship your first agentic tool", id: "Install, konfigurasi, dan bangun agentic tool pertamamu" },
-    desc: {
-      en: "Install Claude Code in your terminal and use it for the first time. Learn the CLI basics, write your first CLAUDE.md, manage sessions, set permissions. End the week with a working tool you actually built.",
-      id: "Install Claude Code di terminal dan pakai pertama kalinya. Pelajari dasar CLI, tulis CLAUDE.md pertamamu, atur sesi, set permission. Akhir minggu kamu udah punya tool fungsional buatan sendiri."
-    },
-    takeaways: {
-      en: [
-        "Claude Code is an agentic coding tool that lives in your terminal and reads your full codebase.",
-        "Start every project with a CLAUDE.md file — Claude reads it first every session as your project's instruction manual.",
-        "Sessions persist. Claude remembers project learnings across sessions automatically.",
-        "Use Plan Mode for big changes. Let Claude propose the plan before it executes.",
-        "Permission modes control how autonomous Claude operates — default, accept-edits, or bypass."
-      ],
-      id: [
-        "Claude Code itu agentic coding tool yang tinggal di terminal kamu dan baca seluruh codebase.",
-        "Mulai setiap project dengan CLAUDE.md — Claude baca file ini pertama setiap sesi, semacam manual buku panduan project kamu.",
-        "Sesi itu persistent. Claude inget pelajaran project lintas sesi otomatis.",
-        "Pakai Plan Mode buat perubahan besar. Biarkan Claude usulkan plan-nya dulu sebelum eksekusi.",
-        "Permission modes mengontrol seberapa otonom Claude bekerja — default, accept-edits, atau bypass."
-      ]
-    },
-    output: {
-      en: "Ship one micro-tool (trend-brief generator, social listening synthesizer, etc.).",
-      id: "Bangun satu mikro-tool (trend-brief generator, social listening synthesizer, dll.)."
-    },
-    url: "https://anthropic.skilljar.com/claude-code-101"
-  },
-  {
-    n: 4,
-    course: "Introduction to Claude Cowork",
-    hint: { en: "Automate file and task work without code", id: "Otomatisasi pekerjaan file dan task tanpa coding" },
-    desc: {
-      en: "For non-developers. Learn to automate repetitive file and task work without writing code. Plan Mode, scheduled routines, document workflows. Pick one real recurring task and let Claude take it over.",
-      id: "Untuk non-developer. Pelajari cara otomatisasi pekerjaan file dan task berulang tanpa nulis kode. Plan Mode, routine terjadwal, workflow dokumen. Pilih satu task berulang dan biarkan Claude yang ambil alih."
-    },
-    takeaways: {
-      en: [
-        "Cowork is purpose-built for non-developers to automate file and task work.",
-        "Describe outcomes in plain language. Claude handles the file operations behind the scenes.",
-        "Use Plan Mode to review what Claude will do before it touches anything.",
-        "Set up routines to run on a schedule — morning briefs, weekly reports, overnight summaries.",
-        "Connect to tools you already use without writing integration code."
-      ],
-      id: [
-        "Cowork didesain khusus untuk non-developer untuk otomatisasi pekerjaan file dan task.",
-        "Deskripsikan outcome dalam bahasa biasa. Claude handle operasi file-nya di belakang layar.",
-        "Pakai Plan Mode untuk review apa yang bakal Claude lakuin sebelum dia nyentuh apapun.",
-        "Setup routine untuk jalan terjadwal — brief pagi, laporan mingguan, ringkasan semalaman.",
-        "Konek ke tools yang udah kamu pakai tanpa nulis kode integrasi."
-      ]
-    },
-    output: {
-      en: "Automate one repetitive workflow you actually do (research synthesis, competitor scans, etc.).",
-      id: "Otomatisasi satu workflow yang kamu lakukan rutin (sintesis riset, competitor scan, dll.)."
-    },
-    url: "https://anthropic.skilljar.com/introduction-to-claude-cowork"
-  },
-  {
-    n: 5,
-    course: "Introduction to Agent Skills",
-    hint: { en: "Package expertise into reusable skills", id: "Kemas keahlian jadi skill yang reusable" },
-    desc: {
-      en: "Package your domain expertise into 'Skills' Claude loads when needed. Plus subagents (parallel helpers) and hooks (auto-actions). This is where you start designing reusable AI workflows.",
-      id: "Kemas keahlian domain kamu jadi 'Skill' yang dimuat Claude saat dibutuhkan. Plus subagent (helper paralel) dan hooks (aksi otomatis). Di sini kamu mulai mendesain workflow AI yang reusable."
-    },
-    takeaways: {
-      en: [
-        "Skills are folders containing a SKILL.md file that teach Claude how to handle specific tasks.",
-        "Claude loads Skills automatically when it sees a matching task — no manual triggering needed.",
-        "Skills work identically across Claude.ai, Claude Code, and the API — write once, use everywhere.",
-        "Use subagents to delegate focused sub-tasks and keep your main context clean.",
-        "Hooks automate routine actions (linting, tests, formatting) so Claude doesn't skip them."
-      ],
-      id: [
-        "Skill itu folder yang berisi file SKILL.md yang ngajarin Claude cara handle task spesifik.",
-        "Claude muat Skill otomatis pas dia lihat task yang cocok — gak perlu trigger manual.",
-        "Skill jalan identik di Claude.ai, Claude Code, dan API — tulis sekali, pakai di mana-mana.",
-        "Pakai subagent untuk delegasi sub-task yang fokus dan jaga main context tetap bersih.",
-        "Hooks otomatisasi aksi rutin (linting, test, formatting) biar Claude gak skip."
-      ]
-    },
-    output: {
-      en: "Design one Agent Skill for a brand or campaign workflow you do often.",
-      id: "Desain satu Agent Skill untuk workflow brand atau campaign yang sering kamu kerjakan."
-    },
-    url: "https://anthropic.skilljar.com/introduction-to-agent-skills"
-  },
-  {
-    n: 6,
-    course: "Introduction to Model Context Protocol",
-    hint: { en: "Connect Claude to your other tools", id: "Hubungkan Claude ke tools lain" },
-    desc: {
-      en: "MCP (Model Context Protocol) connects Claude to outside systems — Drive, Slack, Jira, your database. The capstone week. Combine everything from weeks 3 to 5 into one portfolio case study.",
-      id: "MCP (Model Context Protocol) menghubungkan Claude ke sistem luar — Drive, Slack, Jira, database kamu. Minggu capstone. Gabungkan semua dari minggu 3-5 jadi satu studi kasus portofolio."
-    },
-    takeaways: {
-      en: [
-        "MCP has three core primitives: tools (functions Claude can call), resources (data Claude can read), prompts (templates Claude can use).",
-        "MCP is an open standard — it works across many AI tools, not just Claude.",
-        "Use pre-built MCP servers (Drive, Slack, GitHub) or build your own in Python/TypeScript.",
-        "Each MCP server adds new capabilities. Stack them to expand what Claude can do.",
-        "MCP is the bridge between Claude and your real work environment — your stack, your data, your tools."
-      ],
-      id: [
-        "MCP punya tiga primitif inti: tools (fungsi yang bisa Claude panggil), resources (data yang bisa Claude baca), prompts (template yang bisa Claude pakai).",
-        "MCP itu standar terbuka — bisa jalan di banyak tool AI, bukan cuma Claude.",
-        "Pakai MCP server pre-built (Drive, Slack, GitHub) atau bangun sendiri di Python/TypeScript.",
-        "Tiap MCP server nambah kapabilitas baru. Stack mereka untuk ekspansi apa yang Claude bisa lakuin.",
-        "MCP itu jembatan antara Claude dan environment kerja sebenarnya — stack kamu, data kamu, tools kamu."
-      ]
-    },
-    output: {
-      en: "Ship a portfolio case study combining weeks 3 to 6 into one AI-augmented marketing narrative.",
-      id: "Hasilkan studi kasus portofolio yang menggabungkan minggu 3-6 jadi satu narasi marketing dengan AI."
-    },
-    url: "https://anthropic.skilljar.com/introduction-to-model-context-protocol"
-  }
+const W=[
+  {n:1,lv:"foundation",
+   title:{en:"Talking to Claude",id:"Ngobrol dengan Claude"},
+   hint:{en:"Models, prompts, and the right mental model",id:"Model, prompt, dan mental model yang tepat"},
+   desc:{en:"Claude is a thinking partner, not a search engine. The fundamental shift is learning to have a dialogue — giving context, iterating, building on answers — rather than asking single questions and expecting perfect output. This week builds the mental model you'll use every other week.",id:"Claude adalah partner berpikir, bukan mesin pencari. Perubahan fundamental adalah belajar berdialog — memberi konteks, mengiterasi, membangun dari jawaban — daripada mengajukan pertanyaan tunggal dan mengharapkan output sempurna. Minggu ini membangun mental model yang akan kamu gunakan di setiap minggu lainnya."},
+   tks:{
+     en:["There are three models: Opus for deep reasoning, Sonnet for everyday work, Haiku for fast high-volume tasks. Most people should start with Sonnet and switch when needed.","The quality of Claude's output is directly proportional to the quality of your prompt. Context, constraints, format, and examples all matter.","Claude is not a search engine. It doesn't retrieve facts — it generates responses based on patterns. Always verify critical information against primary sources.","Projects let you give Claude persistent context — your tone, your style, your constraints — so you're not re-explaining yourself every session.","Claude can read documents, spreadsheets, images, and code. The bottleneck is usually your ability to give it the right instructions, not Claude's ability to process."],
+     id:["Ada tiga model: Opus untuk reasoning mendalam, Sonnet untuk kerja sehari-hari, Haiku untuk task cepat volume tinggi. Kebanyakan orang sebaiknya mulai dengan Sonnet dan beralih saat dibutuhkan.","Kualitas output Claude berbanding lurus dengan kualitas promptmu. Konteks, batasan, format, dan contoh semuanya penting.","Claude bukan mesin pencari. Dia tidak mengambil fakta — dia menghasilkan respons berdasarkan pola. Selalu verifikasi informasi penting ke sumber primer.","Projects memungkinkan kamu memberi Claude konteks persistent — tone, gaya, batasan kamu — sehingga kamu tidak menjelaskan ulang setiap sesi.","Claude bisa baca dokumen, spreadsheet, gambar, dan kode. Bottleneck biasanya kemampuanmu memberi instruksi yang tepat, bukan kemampuan Claude memproses."]
+   },
+   out:{en:"Take one task you do weekly — a recurring report, a summary, a draft. Do it with Claude this week. Note where it helped and where it didn't.",id:"Ambil satu tugas yang kamu lakukan mingguan — laporan rutin, ringkasan, draft. Kerjakan dengan Claude minggu ini. Catat di mana membantu dan di mana tidak."},
+   course:"Claude 101",url:"https://anthropic.skilljar.com/claude-101"},
+
+  {n:2,lv:"foundation",
+   title:{en:"Thinking with AI",id:"Berpikir dengan AI"},
+   hint:{en:"A framework that works across any tool or model",id:"Framework yang berlaku di tool atau model manapun"},
+   desc:{en:"AI fluency isn't about knowing every tool. It's about having a durable way of thinking about human-AI collaboration that stays useful as models change, tools evolve, and the industry moves. This week gives you that framework.",id:"AI fluency bukan tentang mengenal setiap tool. Ini tentang memiliki cara berpikir yang tahan lama tentang kolaborasi manusia-AI yang tetap berguna saat model berubah, tool berkembang, dan industri bergerak. Minggu ini memberikanmu framework itu."},
+   tks:{
+     en:["The 4D Framework: Delegation (what to hand off to AI), Description (how to ask clearly), Discernment (judging whether the output is actually good), Diligence (using AI responsibly).","Three modes of working with AI — Automation (AI does it solo), Augmentation (you and AI together), Agency (AI takes goal-directed actions). Most people live in Augmentation and don't realize the other two modes exist.","AI fluency is a transferable skill. Learn it well on Claude and it applies to every other AI tool you'll encounter.","The more context you give, the better Claude responds. Context is your competitive advantage — no one else has your specific knowledge, constraints, and audience.","Ethical use isn't a separate checklist. It's built into how you delegate, describe, discern, and apply diligence."],
+     id:["Framework 4D: Delegation (apa yang dilimpahkan ke AI), Description (cara bertanya dengan jelas), Discernment (menilai apakah outputnya benar-benar bagus), Diligence (menggunakan AI secara bertanggung jawab).","Tiga mode bekerja dengan AI — Automation (AI ngerjain sendiri), Augmentation (kamu dan AI bersama), Agency (AI mengambil tindakan terarah tujuan). Kebanyakan orang hidup di Augmentation dan tidak menyadari dua mode lainnya ada.","AI fluency adalah skill yang bisa ditransfer. Pelajari dengan baik di Claude dan berlaku untuk setiap tool AI lain yang kamu temui.","Semakin banyak konteks yang kamu berikan, semakin baik respons Claude. Konteks adalah keunggulan kompetitifmu — tidak ada orang lain yang memiliki pengetahuan, batasan, dan audiens spesifikmu.","Penggunaan etis bukan checklist terpisah. Ini built-in ke cara kamu mendelegasikan, mendeskripsikan, mendiskriminasi, dan menerapkan diligence."]
+   },
+   out:{en:"Write one page: how you personally work with AI. What you hand off, what you keep, where you draw the line. Make it honest, not aspirational.",id:"Tulis satu halaman: bagaimana kamu secara pribadi bekerja dengan AI. Apa yang kamu limpahkan, apa yang kamu simpan, di mana kamu menarik garis. Buat jujur, bukan aspirasional."},
+   course:"AI Fluency: Framework & Foundations",url:"https://anthropic.skilljar.com/ai-fluency-framework-foundations"},
+
+  {n:3,lv:"builder",
+   title:{en:"Building with Claude Code",id:"Membangun dengan Claude Code"},
+   hint:{en:"From chat interface to agentic tool that actually does things",id:"Dari chat interface ke agentic tool yang benar-benar mengerjakan sesuatu"},
+   desc:{en:"Claude Code moves Claude from a conversation into an agent that reads your files, writes code, and takes real actions in your project. The jump from 'chat' to 'agent' is significant — this week is about making that jump without a computer science background.",id:"Claude Code memindahkan Claude dari percakapan menjadi agent yang membaca file, menulis kode, dan mengambil tindakan nyata di projectmu. Lompatan dari 'chat' ke 'agent' itu signifikan — minggu ini tentang membuat lompatan itu tanpa latar belakang ilmu komputer."},
+   tks:{
+     en:["Claude Code doesn't need you to copy-paste code into a chat box. It reads your entire project directory — files, folders, structure — and works from there.","Every project should start with a CLAUDE.md file. It's the first thing Claude reads every session — your working instructions, project context, preferences.","Plan Mode is your safety net for anything consequential. Claude proposes a plan. You read it, approve or edit it. Then it executes. Never skip this for high-stakes changes.","Sessions are persistent. Claude remembers what it learned in your last session — naming conventions, your preferences, project quirks — without you repeating it.","Permission modes are a dial from cautious to autonomous. Start at default (asks before acting) and only open it up when you trust the task scope."],
+     id:["Claude Code tidak perlu kamu copy-paste kode ke chat box. Dia membaca seluruh direktori projectmu — file, folder, struktur — dan bekerja dari sana.","Setiap project harus dimulai dengan file CLAUDE.md. Itu hal pertama yang Claude baca setiap sesi — instruksi kerja, konteks project, preferensimu.","Plan Mode adalah jaring pengamanmu untuk apapun yang konsekuensial. Claude mengusulkan plan. Kamu membacanya, menyetujui atau mengeditnya. Baru dia eksekusi. Jangan pernah skip ini untuk perubahan berisiko tinggi.","Sesi bersifat persistent. Claude mengingat apa yang dipelajari di sesi terakhirmu — konvensi penamaan, preferensimu, keunikan project — tanpa kamu mengulangnya.","Permission modes adalah dial dari hati-hati ke otonom. Mulai di default (tanya sebelum bertindak) dan hanya buka saat kamu mempercayai scope tugasnya."]
+   },
+   out:{en:"Install Claude Code. Build one small tool that solves a real problem in your workflow — even if it's simple. Shipping something is the point.",id:"Install Claude Code. Bangun satu tool kecil yang menyelesaikan masalah nyata dalam workflowmu — meskipun sederhana. Menghasilkan sesuatu adalah tujuannya."},
+   course:"Claude Code 101",url:"https://anthropic.skilljar.com/claude-code-101"},
+
+  {n:4,lv:"builder",
+   title:{en:"Automating your work",id:"Mengotomatisasi pekerjaanmu"},
+   hint:{en:"Remove repetitive work from your plate entirely",id:"Hapus pekerjaan berulang dari piringmu sepenuhnya"},
+   desc:{en:"The goal isn't to work harder with AI — it's to remove low-leverage work from your schedule entirely so you can focus on what actually requires human judgment. This week is about identifying those tasks and setting up systems that run without you.",id:"Tujuannya bukan bekerja lebih keras dengan AI — melainkan menghapus pekerjaan low-leverage dari jadwalmu sepenuhnya agar kamu bisa fokus pada yang benar-benar membutuhkan penilaian manusia. Minggu ini tentang mengidentifikasi tugas-tugas itu dan menyiapkan sistem yang berjalan tanpa kamu."},
+   tks:{
+     en:["Describe the outcome, not the steps. 'Compile all client feedback from this folder into a weekly summary' is better than trying to explain each individual action.","Review before committing. Plan Mode shows you what Claude will do before it touches anything. This is especially important for file operations.","The best automation targets are tasks that are consistent, clearly defined, and low-stakes enough that occasional errors are manageable.","Scheduled routines run on a clock, not on your command. Set them up once and they handle themselves — morning summaries, weekly reports, recurring checks.","Start with one real task you do every week. Automate that. Then expand. Trying to automate everything at once is how people abandon the habit."],
+     id:["Deskripsikan hasilnya, bukan langkah-langkahnya. 'Kompilasi semua feedback klien dari folder ini menjadi ringkasan mingguan' lebih baik dari mencoba menjelaskan setiap tindakan individual.","Review sebelum commit. Plan Mode menunjukkan apa yang Claude akan lakukan sebelum dia menyentuh apapun. Ini sangat penting untuk operasi file.","Target otomasi terbaik adalah tugas yang konsisten, terdefinisi dengan jelas, dan cukup rendah risiko sehingga kesalahan sesekali dapat dikelola.","Routine terjadwal berjalan berdasarkan jam, bukan perintahmu. Setup sekali dan mereka menangani dirinya sendiri — ringkasan pagi, laporan mingguan, pengecekan rutin.","Mulai dengan satu tugas nyata yang kamu lakukan setiap minggu. Otomatiskan itu. Baru perluas. Mencoba mengotomatisasi segalanya sekaligus adalah bagaimana orang meninggalkan kebiasaan."]
+   },
+   out:{en:"Identify one recurring task you do every week. Set it up as an automated routine. Run it once manually to verify, then schedule it.",id:"Identifikasi satu tugas berulang yang kamu lakukan setiap minggu. Setup sebagai routine otomatis. Jalankan sekali secara manual untuk verifikasi, lalu jadwalkan."},
+   course:"Introduction to Claude Cowork",url:"https://anthropic.skilljar.com/introduction-to-claude-cowork"},
+
+  {n:5,lv:"advanced",
+   title:{en:"Designing AI workflows",id:"Mendesain workflow AI"},
+   hint:{en:"Encode expertise once, apply it everywhere",id:"Encode keahlian sekali, terapkan di mana saja"},
+   desc:{en:"Skills are the difference between 'I use AI' and 'I've designed AI workflows.' Instead of explaining your process every session, you encode it once in a SKILL.md file and Claude applies it automatically. This week is where you shift from user to designer.",id:"Skill adalah perbedaan antara 'saya pakai AI' dan 'saya telah mendesain workflow AI.' Daripada menjelaskan prosesmu setiap sesi, kamu encode sekali dalam file SKILL.md dan Claude menerapkannya otomatis. Minggu ini tempat kamu beralih dari pengguna menjadi desainer."},
+   tks:{
+     en:["A Skill is a folder with a SKILL.md file that encodes how Claude should handle a specific type of task. Write it once, use it forever.","Skills load automatically. Claude detects when a task matches a skill's trigger and applies it without you saying anything.","Subagents handle parallel work. Instead of one Claude doing everything sequentially, multiple agents handle different parts at the same time.","Hooks are automatic quality gates. 'Always save a backup before editing' runs without you having to remember it each time.","The best skills to build first are the ones tied to your most repeated, most specific workflows — not generic ones that any prompt could handle."],
+     id:["Skill adalah folder berisi file SKILL.md yang mengkodekan cara Claude harus menangani jenis task tertentu. Tulis sekali, gunakan selamanya.","Skill dimuat otomatis. Claude mendeteksi ketika task cocok dengan trigger skill dan menerapkannya tanpa kamu berkata apapun.","Subagent menangani pekerjaan paralel. Daripada satu Claude mengerjakan segalanya secara berurutan, beberapa agent menangani bagian berbeda sekaligus.","Hooks adalah quality gate otomatis. 'Selalu simpan backup sebelum mengedit' berjalan tanpa kamu harus mengingatnya setiap kali.","Skill terbaik untuk dibangun pertama adalah yang terikat pada workflow paling berulang dan paling spesifikmu — bukan yang generik yang bisa ditangani prompt biasa."]
+   },
+   out:{en:"Design one Skill that encodes a workflow you repeat often. Write the SKILL.md from scratch. The process of writing it will clarify your own process.",id:"Desain satu Skill yang mengkodekan workflow yang sering kamu ulangi. Tulis SKILL.md dari awal. Proses menulisnya akan memperjelas prosesmu sendiri."},
+   course:"Introduction to Agent Skills",url:"https://anthropic.skilljar.com/introduction-to-agent-skills"},
+
+  {n:6,lv:"advanced",
+   title:{en:"Connecting Claude to everything",id:"Menghubungkan Claude ke segalanya"},
+   hint:{en:"MCP — the open standard that makes Claude context-aware",id:"MCP — standar terbuka yang membuat Claude sadar konteks"},
+   desc:{en:"Claude alone is powerful. Claude connected to your real environment — your files, your calendar, your tools, your data — is a different category of useful. MCP is the open standard that makes those connections possible. This week ties everything from the previous five weeks into one working system.",id:"Claude sendiri sudah kuat. Claude yang terhubung ke lingkungan nyatamu — file, kalender, tools, data — adalah kategori kegunaan yang berbeda. MCP adalah standar terbuka yang membuat koneksi itu mungkin. Minggu ini mengikat semua dari lima minggu sebelumnya menjadi satu sistem yang bekerja."},
+   tks:{
+     en:["MCP has three primitives: tools (Claude can call), resources (Claude can read), prompts (templates Claude can use). Everything in MCP is built from these three.","MCP is model-agnostic and open source. Skills you build on it work across AI tools, not just Claude. It's worth learning as a general capability, not a Claude-specific one.","Pre-built MCP servers exist for Drive, Slack, GitHub, Notion, and dozens more. Most people don't need to build from scratch.","Stacking MCP servers is where the compounding happens. Each server adds one real-world connection. Two or three together create genuinely powerful workflows.","This week's output is your portfolio piece. It should show someone not just what you built, but how you thought about connecting AI to a real work context."],
+     id:["MCP memiliki tiga primitif: tools (Claude bisa panggil), resources (Claude bisa baca), prompts (template yang bisa Claude gunakan). Semua di MCP dibangun dari tiga ini.","MCP bersifat model-agnostic dan open source. Skill yang kamu bangun di sana bekerja di berbagai tool AI, bukan hanya Claude. Layak dipelajari sebagai kemampuan umum, bukan yang spesifik Claude.","MCP server pre-built sudah ada untuk Drive, Slack, GitHub, Notion, dan lusinan lainnya. Kebanyakan orang tidak perlu membangun dari awal.","Menstack MCP server adalah tempat compounding terjadi. Setiap server menambah satu koneksi dunia nyata. Dua atau tiga bersama menciptakan workflow yang benar-benar kuat.","Output minggu ini adalah portfolio piece kamu. Harus menunjukkan kepada seseorang bukan hanya apa yang kamu bangun, tapi bagaimana kamu berpikir tentang menghubungkan AI ke konteks kerja nyata."]
+   },
+   out:{en:"Connect Claude to one real system you use daily. Document the workflow it enables. This is your capstone — write it as a case study, not a tutorial.",id:"Hubungkan Claude ke satu sistem nyata yang kamu gunakan sehari-hari. Dokumentasikan workflow yang dihasilkannya. Ini adalah capstone kamu — tulis sebagai studi kasus, bukan tutorial."},
+   course:"Introduction to Model Context Protocol",url:"https://anthropic.skilljar.com/introduction-to-model-context-protocol"}
 ];
 
-const terms = [
-  { w: 1, n: "Claude", e: { en: "Anthropic's AI. Like a really smart friend who reads, writes, codes, and thinks alongside you.", id: "AI buatan Anthropic. Kayak teman pintar yang baca, nulis, ngoding, dan mikir bareng kamu." }, u: "https://www.anthropic.com/claude" },
-  { w: 1, n: "Anthropic", e: { en: "The company that built Claude. Their focus is making AI both safe and genuinely useful.", id: "Perusahaan yang bangun Claude. Fokusnya bikin AI yang aman sekaligus benar-benar berguna." }, u: "https://www.anthropic.com" },
-  { w: 1, n: "LLM (Large Language Model)", e: { en: "A computer brain trained on tons of text. It predicts what words come next, which is how it talks back.", id: "Otak komputer yang dilatih dengan teks dalam jumlah besar. Dia prediksi kata berikutnya, makanya bisa nyambung ngobrol." }, u: "https://www.anthropic.com/learn/build-with-claude" },
-  { w: 1, n: "Prompt", e: { en: "What you type to Claude. Clearer prompts get clearer answers. Half the skill is just learning to ask well.", id: "Apa yang kamu ketik ke Claude. Prompt yang jelas dapat jawaban yang jelas. Setengah skill-nya itu cuma belajar nanya yang bener." }, u: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" },
-  { w: 1, n: "Claude.ai", e: { en: "The chat website and app most people use. Open it, type, get an answer. The simplest entry point.", id: "Website chat dan app yang dipakai kebanyakan orang. Buka, ketik, dapat jawaban. Entry point paling sederhana." }, u: "https://claude.ai" },
-  { w: 1, n: "Claude Desktop", e: { en: "The Claude app for Mac and Windows. Same chat, but can connect to your local files and apps.", id: "Aplikasi Claude untuk Mac dan Windows. Chat-nya sama, tapi bisa konek ke file dan app lokal kamu." }, u: "https://claude.ai/download" },
-  { w: 1, n: "Opus", e: { en: "The smartest, slowest, most expensive model. Pick it for hard reasoning, long agentic work, complex code.", id: "Model paling pintar, paling lambat, paling mahal. Pilih untuk reasoning berat, kerja agentic panjang, kode kompleks." }, u: "https://www.anthropic.com/claude/opus" },
-  { w: 1, n: "Sonnet", e: { en: "The balanced model. Good enough for most things, faster than Opus. The default workhorse.", id: "Model yang seimbang. Cukup bagus untuk kebanyakan hal, lebih cepat dari Opus. Default workhorse." }, u: "https://www.anthropic.com/claude/sonnet" },
-  { w: 1, n: "Haiku", e: { en: "The fastest, cheapest model. Best for simple, high-volume tasks where speed matters more than depth.", id: "Model paling cepat, paling murah. Cocok untuk task sederhana high-volume di mana kecepatan lebih penting dari kedalaman." }, u: "https://www.anthropic.com/claude/haiku" },
-  { w: 1, n: "Claude Pro", e: { en: "$20/month. More usage than free, includes Claude Code for small projects. A solid starter tier.", id: "$20/bulan. Usage lebih banyak dari free, termasuk Claude Code untuk project kecil. Tier starter yang oke." }, u: "https://claude.ai/upgrade" },
-  { w: 1, n: "Claude Max", e: { en: "Heavier tier ($100-$200/month) for power users who run Claude Code all day on big projects.", id: "Tier lebih berat ($100-$200/bulan) untuk power user yang pakai Claude Code seharian di project besar." }, u: "https://www.anthropic.com/pricing" },
+const T=[
+  /* W1 FOUNDATION */
+  {w:1,lv:"foundation",n:"Claude",
+   e:{en:"Anthropic's AI. A thinking partner you talk to in plain language — not a search engine and not a chatbot.",id:"AI buatan Anthropic. Partner berpikir yang kamu ajak bicara dalam bahasa biasa — bukan mesin pencari dan bukan chatbot."},
+   ex:{en:"You have 20 minutes before a big presentation and rough notes everywhere. Claude reads them and produces a clean executive summary in your tone, ready to share.",id:"Kamu punya 20 menit sebelum presentasi besar dan catatan kasar di mana-mana. Claude membacanya dan menghasilkan ringkasan eksekutif yang bersih dalam tonemu, siap dibagikan."},
+   u:"https://www.anthropic.com/claude"},
 
-  { w: 2, n: "AI Agent", e: { en: "Claude that doesn't just chat. It actually does things — reads files, runs commands, edits code, takes actions.", id: "Claude yang nggak cuma chat. Dia benar-benar ngerjain hal — baca file, jalanin command, edit kode, ambil aksi." }, u: "https://www.anthropic.com/research/building-effective-agents" },
-  { w: 2, n: "Context", e: { en: "Everything Claude has in mind right now — your code, your messages, files it just read. Bigger context = smarter behavior.", id: "Semua yang ada di pikiran Claude sekarang — kode kamu, pesan kamu, file yang baru dia baca. Konteks lebih besar = perilaku lebih pintar." }, u: "https://platform.claude.com/docs/en/build-with-claude/context-windows" },
-  { w: 2, n: "Context Window", e: { en: "The max amount of info Claude can hold at once. Think of it like working memory in your brain.", id: "Jumlah maksimum info yang bisa Claude pegang sekaligus. Anggap kayak working memory di otak kamu." }, u: "https://platform.claude.com/docs/en/build-with-claude/context-windows" },
-  { w: 2, n: "Anthropic API", e: { en: "Lets you use Claude inside your own app via code. The plumbing that powers everything built on top of Claude.", id: "Membuat kamu bisa pakai Claude di aplikasi kamu sendiri lewat kode. Plumbing yang nge-power semua yang dibangun di atas Claude." }, u: "https://platform.claude.com/docs/en/intro" },
+  {w:1,lv:"foundation",n:"AI (Artificial Intelligence)",
+   e:{en:"Systems that can perceive situations, make judgments, and suggest actions — instead of just following pre-programmed rules.",id:"Sistem yang bisa membaca situasi, membuat penilaian, dan menyarankan tindakan — daripada hanya mengikuti aturan yang sudah diprogramkan."},
+   ex:{en:"A spam filter sorting your inbox, a navigation app rerouting around traffic, a recommendation engine suggesting what to watch — all basic AI. Claude is the conversational version.",id:"Filter spam yang menyortir inbox, aplikasi navigasi yang menghindari kemacetan, mesin rekomendasi yang menyarankan tontonan — semua AI dasar. Claude adalah versi percakapannya."},
+   u:"https://www.anthropic.com/learn/build-with-claude"},
 
-  { w: 3, n: "Claude Code", e: { en: "Claude inside your terminal. It reads your codebase, edits files, and runs commands. Built for shipping software.", id: "Claude di dalam terminal kamu. Dia baca codebase, edit file, dan jalanin command. Dibikin untuk ngirim software." }, u: "https://www.anthropic.com/product/claude-code" },
-  { w: 3, n: "CLI (Command Line Interface)", e: { en: "A text-based way to control your computer. You type commands instead of clicking icons. It's where Claude Code lives.", id: "Cara berbasis teks untuk mengontrol komputer. Kamu ketik command bukan klik ikon. Di sinilah Claude Code tinggal." }, u: "https://code.claude.com/docs/en/overview" },
-  { w: 3, n: "Install Claude Code", e: { en: "One install command in your terminal. Curl on Mac/Linux, winget on Windows. Five minutes start to finish.", id: "Satu command install di terminal kamu. Curl di Mac/Linux, winget di Windows. Lima menit dari mulai sampai selesai." }, u: "https://code.claude.com/docs/en/setup" },
-  { w: 3, n: "claude (the command)", e: { en: "The single word you type in your terminal to start Claude Code in any project folder.", id: "Satu kata yang kamu ketik di terminal untuk mulai Claude Code di folder project mana saja." }, u: "https://code.claude.com/docs/en/quickstart" },
-  { w: 3, n: "CLAUDE.md", e: { en: "A markdown file in your project root. Claude reads it first every session. Your project's instruction manual for Claude.", id: "File markdown di root project kamu. Claude baca ini pertama setiap sesi. Manual instruksi project kamu untuk Claude." }, u: "https://code.claude.com/docs/en/memory" },
-  { w: 3, n: "Slash Commands", e: { en: "Quick commands starting with /. Examples: /compact shrinks chat, /clear wipes it, /loop repeats a task.", id: "Command cepat yang dimulai dengan /. Contoh: /compact ngecilin chat, /clear ngosongin, /loop ngulang task." }, u: "https://code.claude.com/docs/en/slash-commands" },
-  { w: 3, n: "Session", e: { en: "One continuous conversation with Claude Code. Like a single work session — you can pause and resume later.", id: "Satu percakapan kontinyu dengan Claude Code. Kayak sesi kerja tunggal — bisa di-pause dan dilanjut nanti." }, u: "https://code.claude.com/docs/en/sessions" },
-  { w: 3, n: "Permission Modes", e: { en: "Controls how much Claude can do without asking. Default asks often, accept-edits lets it edit freely, bypass = full autonomy.", id: "Mengontrol seberapa banyak Claude bisa lakuin tanpa nanya. Default sering nanya, accept-edits biarin dia edit bebas, bypass = autonomy penuh." }, u: "https://code.claude.com/docs/en/permissions" },
-  { w: 3, n: "Memory", e: { en: "Claude Code automatically remembers learnings across sessions — build commands, project quirks. You don't teach it twice.", id: "Claude Code otomatis inget pelajaran lintas sesi — command build, keunikan project. Kamu nggak perlu ngajarin dua kali." }, u: "https://code.claude.com/docs/en/memory" },
-  { w: 3, n: "Git Integration", e: { en: "Claude Code reads, edits, and commits to git automatically. Knows your branches, opens PRs, can fix CI failures.", id: "Claude Code baca, edit, dan commit ke git otomatis. Tau branch kamu, bisa buka PR, bisa fix CI yang gagal." }, u: "https://code.claude.com/docs/en/overview" },
+  {w:1,lv:"foundation",n:"Anthropic",
+   e:{en:"The company that built Claude. Their stated priority: making AI that's both safe and genuinely useful.",id:"Perusahaan yang membangun Claude. Prioritas yang dinyatakan: membuat AI yang aman sekaligus benar-benar berguna."},
+   ex:{en:"Think of Anthropic as the studio and Claude as the product — like how Apple is to the iPhone.",id:"Anggap Anthropic sebagai studio dan Claude sebagai produknya — seperti bagaimana Apple adalah terhadap iPhone."},
+   u:"https://www.anthropic.com"},
 
-  { w: 4, n: "Claude Cowork", e: { en: "A desktop tool for non-developers. Automates file work and task management — no coding required.", id: "Tool desktop untuk non-developer. Otomatisasi pekerjaan file dan manajemen task — nggak perlu coding." }, u: "https://anthropic.skilljar.com/introduction-to-claude-cowork" },
-  { w: 4, n: "Plan Mode", e: { en: "Claude writes a plan first, you approve, then it executes. Safer for big changes. Avoids surprise damage.", id: "Claude tulis plan dulu, kamu approve, baru dia eksekusi. Lebih aman untuk perubahan besar. Hindari kerusakan kejutan." }, u: "https://code.claude.com/docs/en/plan-mode" },
-  { w: 4, n: "Routines", e: { en: "Run Claude on a schedule — morning PR reviews, overnight CI checks, weekly audits. Runs even when your laptop is off.", id: "Jalanin Claude terjadwal — review PR pagi, cek CI semalaman, audit mingguan. Tetap jalan meski laptop kamu mati." }, u: "https://code.claude.com/docs/en/overview" },
+  {w:1,lv:"foundation",n:"LLM (Large Language Model)",
+   e:{en:"A model trained on vast amounts of text that predicts what comes next — that's the mechanism behind how it generates coherent responses.",id:"Model yang dilatih pada teks dalam jumlah besar yang memprediksi apa yang akan datang selanjutnya — itulah mekanisme di balik cara menghasilkan respons yang koheren."},
+   ex:{en:"When Claude finishes your sentence or writes a paragraph, it's not 'thinking' the way humans do — it's predicting the most statistically likely continuation, incredibly fast.",id:"Ketika Claude menyelesaikan kalimatmu atau menulis paragraf, dia tidak 'berpikir' seperti manusia — dia memprediksi kelanjutan yang paling mungkin secara statistik, dengan sangat cepat."},
+   u:"https://www.anthropic.com/learn/build-with-claude"},
 
-  { w: 5, n: "Agent Skills", e: { en: "Reusable instruction packets stored as folders. Like teaching Claude a job once, so it can do that job whenever it sees the task.", id: "Paket instruksi reusable yang disimpan sebagai folder. Kayak ngajarin Claude satu pekerjaan sekali, biar dia bisa kerjain kapan aja ada task itu." }, u: "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" },
-  { w: 5, n: "SKILL.md", e: { en: "The one file inside a Skill folder that tells Claude what the skill does and when to use it.", id: "Satu file di dalam folder Skill yang ngasih tau Claude apa fungsi skill-nya dan kapan dipakai." }, u: "https://github.com/anthropics/skills" },
-  { w: 5, n: "Subagents", e: { en: "Helper agents Claude spawns to do focused work in parallel. Like delegating sub-tasks to teammates while you supervise.", id: "Agent helper yang Claude spawn buat ngerjain task fokus secara paralel. Kayak delegasi sub-task ke teammate sambil kamu supervisi." }, u: "https://code.claude.com/docs/en/subagents" },
-  { w: 5, n: "Hooks", e: { en: "Auto-run commands before or after Claude does things. Example: 'always run the linter after edits.' Like reflexes.", id: "Auto-jalanin command sebelum atau setelah Claude ngerjain hal. Contoh: 'selalu jalanin linter setelah edit.' Kayak refleks." }, u: "https://code.claude.com/docs/en/hooks" },
-  { w: 5, n: "Plugins", e: { en: "Extensions for Claude Code. Add-ons that bring new slash commands, skills, and integrations. Like browser extensions for Claude.", id: "Ekstensi untuk Claude Code. Add-on yang bawain slash command baru, skill, dan integrasi. Kayak browser extension tapi untuk Claude." }, u: "https://code.claude.com/docs/en/plugins" },
-  { w: 5, n: "Anthropic Cookbook", e: { en: "GitHub repo full of code samples and recipes. Real working examples for building with Claude.", id: "Repo GitHub yang penuh contoh kode dan resep. Contoh kerja nyata untuk bangun pakai Claude." }, u: "https://github.com/anthropics/anthropic-cookbook" },
+  {w:1,lv:"foundation",n:"Generative AI",
+   e:{en:"AI that creates new content — text, images, code, audio — rather than just recognizing or classifying existing content.",id:"AI yang menciptakan konten baru — teks, gambar, kode, audio — daripada hanya mengenali atau mengklasifikasikan konten yang ada."},
+   ex:{en:"Claude drafting your email, a tool generating an image from your description, an AI completing your code — all generative AI. The category you're learning to work with.",id:"Claude men-draft emailmu, tool yang menghasilkan gambar dari deskripsimu, AI yang melengkapi kodemu — semua generative AI. Kategori yang sedang kamu pelajari untuk bekerja dengannya."},
+   u:"https://www.anthropic.com/learn/build-with-claude"},
 
-  { w: 6, n: "Tools", e: { en: "Functions Claude can call. Like giving Claude a hammer to hit specific nails. Each tool does one thing well.", id: "Fungsi yang bisa Claude panggil. Kayak kasih Claude palu untuk paku tertentu. Tiap tool ngerjain satu hal dengan baik." }, u: "https://platform.claude.com/docs/en/build-with-claude/tool-use" },
-  { w: 6, n: "MCP (Model Context Protocol)", e: { en: "An open standard for connecting Claude to outside systems — Drive, Jira, Slack, your database. Think USB-C for AI.", id: "Standar terbuka untuk konek Claude ke sistem luar — Drive, Jira, Slack, database kamu. Anggap USB-C untuk AI." }, u: "https://modelcontextprotocol.io" },
-  { w: 6, n: "MCP Server", e: { en: "A connector you install or build. Each MCP server plugs Claude into one external system. Stack them to add abilities.", id: "Konektor yang kamu install atau bangun. Tiap MCP server colok Claude ke satu sistem eksternal. Stack mereka untuk tambah kemampuan." }, u: "https://code.claude.com/docs/en/mcp" },
-  { w: 6, n: "Worktrees", e: { en: "Run multiple Claude agents on different code branches at the same time. Parallel workshops instead of one.", id: "Jalanin beberapa Claude agent di branch kode berbeda sekaligus. Workshop paralel, bukan satu." }, u: "https://code.claude.com/docs/en/worktrees" },
-  { w: 6, n: "Headless Mode", e: { en: "Claude Code runs without an interface. For automation, CI pipelines, or scheduled jobs where no human watches.", id: "Claude Code jalan tanpa interface. Untuk otomatisasi, CI pipeline, atau scheduled job di mana nggak ada manusia yang nungguin." }, u: "https://code.claude.com/docs/en/headless" },
-  { w: 6, n: "Prompt Caching", e: { en: "Reusing the same prompt prefix saves money and speeds responses. Claude doesn't re-read what it already saw.", id: "Reuse prompt prefix yang sama hemat duit dan percepat respons. Claude nggak baca ulang yang udah pernah dia lihat." }, u: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching" },
+  {w:1,lv:"foundation",n:"Prompt",
+   e:{en:"What you type to Claude. The quality of what you get back is almost entirely determined by the quality of what you put in.",id:"Apa yang kamu ketik ke Claude. Kualitas apa yang kamu dapatkan hampir sepenuhnya ditentukan oleh kualitas apa yang kamu masukkan."},
+   ex:{en:"'Write a report' = weak. 'Write a 3-paragraph executive summary of this meeting for a VP audience, formal tone, under 200 words, focus on decisions and next steps' = strong.",id:"'Tulis laporan' = lemah. 'Tulis ringkasan eksekutif 3 paragraf dari meeting ini untuk audiens VP, tone formal, di bawah 200 kata, fokus pada keputusan dan langkah selanjutnya' = kuat."},
+   u:"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"},
 
-  { w: 0, n: "Anthropic Academy", e: { en: "Free official courses with certificates. Your main learning hub. 13+ courses, all free, sign up with email.", id: "Kursus resmi gratis dengan sertifikat. Hub belajar utama kamu. 13+ kursus, semua gratis, daftar pakai email." }, u: "https://anthropic.skilljar.com" },
-  { w: 0, n: "CCA-F", e: { en: "Claude Certified Architect Foundations. A proctored pro exam. Normally $99, free for the first 5,000 partner-company employees.", id: "Claude Certified Architect Foundations. Ujian profesional yang diawasi. Normalnya $99, gratis untuk 5,000 karyawan partner pertama." }, u: "https://anthropic.skilljar.com" }
+  {w:1,lv:"foundation",n:"Token",
+   e:{en:"The unit AI uses to process text — smaller than words. Usage and billing are measured in tokens, not characters.",id:"Satuan yang AI gunakan untuk memproses teks — lebih kecil dari kata. Penggunaan dan penagihan diukur dalam token, bukan karakter."},
+   ex:{en:"A long email thread might use 600 tokens. A one-line reply uses 20. Think of tokens as the fuel Claude burns to read and respond.",id:"Thread email yang panjang mungkin menggunakan 600 token. Balasan satu baris menggunakan 20. Anggap token sebagai bahan bakar yang Claude bakar untuk membaca dan merespons."},
+   u:"https://platform.claude.com/docs/en/build-with-claude/context-windows"},
+
+  {w:1,lv:"foundation",n:"Claude.ai",
+   e:{en:"The web and mobile chat interface. Open it, type, get an answer. The simplest way to start.",id:"Interface chat web dan mobile. Buka, ketik, dapatkan jawaban. Cara paling sederhana untuk mulai."},
+   ex:{en:"Like a messaging app, but for AI. Most people start here and never need anything more for everyday tasks.",id:"Seperti aplikasi pesan, tapi untuk AI. Kebanyakan orang mulai di sini dan tidak pernah membutuhkan lebih dari ini untuk tugas sehari-hari."},
+   u:"https://claude.ai"},
+
+  {w:1,lv:"foundation",n:"Claude Desktop",
+   e:{en:"The Mac and Windows app for Claude. Same chat, but can connect directly to your local files and applications.",id:"Aplikasi Mac dan Windows untuk Claude. Chat yang sama, tapi bisa terhubung langsung ke file dan aplikasi lokal kamu."},
+   ex:{en:"Instead of copy-pasting a document into the chat window, Claude Desktop reads the file directly from your computer. One less step every time.",id:"Daripada copy-paste dokumen ke jendela chat, Claude Desktop membaca file langsung dari komputermu. Satu langkah lebih sedikit setiap kali."},
+   u:"https://claude.ai/download"},
+
+  {w:1,lv:"foundation",n:"Opus",
+   e:{en:"The most capable Claude model. Slower, more expensive — use it when depth and accuracy matter more than speed.",id:"Model Claude paling mampu. Lebih lambat, lebih mahal — gunakan ketika kedalaman dan akurasi lebih penting dari kecepatan."},
+   ex:{en:"Reviewing a contract for potential issues, synthesizing a 60-page research report, or solving a genuinely complex strategic problem — that's the Opus use case.",id:"Meninjau kontrak untuk masalah potensial, mensintesis laporan riset 60 halaman, atau memecahkan masalah strategis yang benar-benar kompleks — itulah use case Opus."},
+   u:"https://www.anthropic.com/claude/opus"},
+
+  {w:1,lv:"foundation",n:"Sonnet",
+   e:{en:"The everyday model. Fast, capable, handles almost everything well. Start here and only switch when you hit its limits.",id:"Model sehari-hari. Cepat, mampu, menangani hampir segalanya dengan baik. Mulai di sini dan hanya beralih saat kamu mencapai batasnya."},
+   ex:{en:"Drafting emails, summarizing meetings, writing first drafts, brainstorming — Sonnet handles 90% of professional tasks without burning through your usage.",id:"Men-draft email, merangkum meeting, menulis draft pertama, brainstorming — Sonnet menangani 90% tugas profesional tanpa menghabiskan penggunaanmu."},
+   u:"https://www.anthropic.com/claude/sonnet"},
+
+  {w:1,lv:"foundation",n:"Haiku",
+   e:{en:"The fastest, most economical model. Built for high-volume, simple tasks where speed matters more than nuance.",id:"Model tercepat, paling ekonomis. Dibangun untuk task volume tinggi dan sederhana di mana kecepatan lebih penting dari nuansa."},
+   ex:{en:"Auto-generating 300 product descriptions from a spreadsheet of product names. Haiku gets through all of them in the time Sonnet would handle 50.",id:"Auto-generating 300 deskripsi produk dari spreadsheet nama produk. Haiku menyelesaikan semuanya dalam waktu yang Sonnet akan tangani 50."},
+   u:"https://www.anthropic.com/claude/haiku"},
+
+  {w:1,lv:"foundation",n:"Claude Pro",
+   e:{en:"$20/month. More usage than the free tier. Includes Claude Code access for smaller projects.",id:"$20/bulan. Penggunaan lebih banyak dari tier gratis. Termasuk akses Claude Code untuk project lebih kecil."},
+   ex:{en:"Good starting point for daily professional use. Prevents the 'you've hit your limit' interruption in the middle of actual work.",id:"Titik awal yang baik untuk penggunaan profesional harian. Mencegah interupsi 'kamu sudah mencapai limitmu' di tengah pekerjaan sebenarnya."},
+   u:"https://claude.ai/upgrade"},
+
+  {w:1,lv:"foundation",n:"Claude Max",
+   e:{en:"Heavy-use tier ($100–$200/month) for people running Claude Code as a core part of their daily workflow.",id:"Tier penggunaan berat ($100–$200/bulan) untuk orang yang menjalankan Claude Code sebagai bagian inti dari workflow harian mereka."},
+   ex:{en:"Only relevant once Claude Code is genuinely central to your work and you're consistently hitting usage limits.",id:"Hanya relevan setelah Claude Code benar-benar menjadi inti pekerjaanmu dan kamu secara konsisten mencapai batas penggunaan."},
+   u:"https://www.anthropic.com/pricing"},
+
+  /* W2 FOUNDATION / BUILDER */
+  {w:2,lv:"foundation",n:"AI Agent",
+   e:{en:"A Claude setup that doesn't just respond — it takes actions: reads files, runs tasks, calls systems, follows multi-step processes.",id:"Setup Claude yang tidak hanya merespons — dia mengambil tindakan: membaca file, menjalankan task, memanggil sistem, mengikuti proses multi-langkah."},
+   ex:{en:"Instead of telling you how to reorganize your project files, an AI Agent actually does the reorganizing — reads the current structure, creates the new one, moves everything.",id:"Daripada memberitahumu cara mengorganisir ulang file project, AI Agent benar-benar melakukan reorganisasi — membaca struktur saat ini, membuat yang baru, memindahkan segalanya."},
+   u:"https://www.anthropic.com/research/building-effective-agents"},
+
+  {w:2,lv:"foundation",n:"Multimodal",
+   e:{en:"AI that processes multiple types of input — text, images, documents, and audio — not just written language.",id:"AI yang memproses berbagai jenis input — teks, gambar, dokumen, dan audio — bukan hanya bahasa tertulis."},
+   ex:{en:"You photograph a whiteboard from a workshop and attach a meeting agenda PDF — Claude reads both and writes the structured meeting summary combining visual and document content.",id:"Kamu memotret papan tulis dari workshop dan melampirkan PDF agenda meeting — Claude membaca keduanya dan menulis ringkasan meeting terstruktur yang menggabungkan konten visual dan dokumen."},
+   u:"https://www.anthropic.com/claude"},
+
+  {w:2,lv:"foundation",n:"Prompt Engineering",
+   e:{en:"The practice of writing prompts systematically — with clear context, constraints, output format, and examples — so Claude's outputs are reliably useful.",id:"Praktik menulis prompt secara sistematis — dengan konteks, batasan, format output, dan contoh yang jelas — agar output Claude dapat diandalkan kegunaannya."},
+   ex:{en:"Like writing a good job description. The clearer you are about who the role is for, what good looks like, and what's out of scope — the better the candidates you attract.",id:"Seperti menulis deskripsi pekerjaan yang baik. Semakin jelas kamu tentang siapa peran itu, seperti apa yang baik, dan apa yang di luar scope — semakin baik kandidat yang kamu tarik."},
+   u:"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"},
+
+  {w:2,lv:"builder",n:"Context",
+   e:{en:"Everything Claude currently has in mind — your instructions, the documents you shared, the conversation history. More relevant context = better output.",id:"Semua yang saat ini ada di pikiran Claude — instruksimu, dokumen yang kamu bagikan, riwayat percakapan. Konteks yang lebih relevan = output yang lebih baik."},
+   ex:{en:"Start every session by pasting your project brief and audience profile. Claude will write advice that actually fits your situation instead of generic recommendations.",id:"Mulai setiap sesi dengan menempelkan brief project dan profil audiens kamu. Claude akan menulis saran yang benar-benar sesuai situasimu daripada rekomendasi generik."},
+   u:"https://platform.claude.com/docs/en/build-with-claude/context-windows"},
+
+  {w:2,lv:"builder",n:"Context Window",
+   e:{en:"The maximum amount of information Claude can hold at once — like working memory. Go over the limit and Claude starts losing the beginning of the conversation.",id:"Jumlah maksimum informasi yang bisa Claude pegang sekaligus — seperti working memory. Melampaui limit dan Claude mulai kehilangan awal percakapan."},
+   ex:{en:"A very long document might exceed the context window — Claude starts giving answers that ignore what was established earlier. Fix: summarize the doc before sharing it.",id:"Dokumen yang sangat panjang mungkin melebihi context window — Claude mulai memberikan jawaban yang mengabaikan apa yang ditetapkan sebelumnya. Solusi: rangkum dokumen sebelum membagikannya."},
+   u:"https://platform.claude.com/docs/en/build-with-claude/context-windows"},
+
+  {w:2,lv:"builder",n:"RAG (Retrieval-Augmented Generation)",
+   e:{en:"AI that looks things up from a knowledge base before answering — rather than generating from memory. Significantly reduces hallucination.",id:"AI yang mencari informasi dari knowledge base sebelum menjawab — daripada menghasilkan dari memori. Secara signifikan mengurangi halusinasi."},
+   ex:{en:"A customer support tool that reads your actual FAQ documents and policies before answering — so it gives accurate, up-to-date answers rather than plausible-sounding guesses.",id:"Tool dukungan pelanggan yang membaca dokumen FAQ dan kebijakan aktualmu sebelum menjawab — sehingga memberikan jawaban yang akurat dan terkini daripada tebakan yang terdengar masuk akal."},
+   u:"https://www.anthropic.com/research/building-effective-agents"},
+
+  {w:2,lv:"builder",n:"Anthropic API",
+   e:{en:"The programmatic interface for using Claude inside your own applications. The underlying layer that powers everything built on top of Claude.",id:"Interface programatik untuk menggunakan Claude di dalam aplikasimu sendiri. Lapisan dasar yang memberdayakan semua yang dibangun di atas Claude."},
+   ex:{en:"A company integrates Claude into their internal tool to auto-draft responses to incoming requests — they access Claude through the API, not through the chat interface.",id:"Perusahaan mengintegrasikan Claude ke dalam tool internalnya untuk auto-draft respons terhadap permintaan yang masuk — mereka mengakses Claude melalui API, bukan melalui interface chat."},
+   u:"https://platform.claude.com/docs/en/intro"},
+
+  /* W3 BUILDER */
+  {w:3,lv:"builder",n:"Claude Code",
+   e:{en:"Claude that lives in your terminal and operates on your actual project — reading files, writing code, running commands — rather than just having a conversation about it.",id:"Claude yang tinggal di terminalmu dan beroperasi pada projectmu yang sebenarnya — membaca file, menulis kode, menjalankan perintah — daripada hanya bercakap-cakap tentangnya."},
+   ex:{en:"You describe the tool you need — Claude writes the code, creates the files, tests it, and fixes what breaks. You never open a code editor.",id:"Kamu mendeskripsikan tool yang kamu butuhkan — Claude menulis kode, membuat file, mengujinya, dan memperbaiki yang rusak. Kamu tidak pernah membuka editor kode."},
+   u:"https://www.anthropic.com/product/claude-code"},
+
+  {w:3,lv:"builder",n:"CLI (Command Line Interface)",
+   e:{en:"A text-based interface for controlling your computer — you type commands rather than clicking icons. This is where Claude Code lives.",id:"Interface berbasis teks untuk mengontrol komputermu — kamu mengetik perintah daripada mengklik ikon. Di sinilah Claude Code tinggal."},
+   ex:{en:"Like sending text messages to your computer instead of using its touchscreen. Looks intimidating. Takes about 20 minutes to get comfortable. Worth it.",id:"Seperti mengirim pesan teks ke komputermu daripada menggunakan layar sentuhnya. Terlihat menakutkan. Butuh sekitar 20 menit untuk menjadi nyaman. Sepadan."},
+   u:"https://code.claude.com/docs/en/overview"},
+
+  {w:3,lv:"builder",n:"Harness / Agent Harness",
+   e:{en:"The surrounding system that handles everything except the AI's actual reasoning — file access, tool calls, permission checks, memory, logging.",id:"Sistem sekitar yang menangani segalanya kecuali penalaran aktual AI — akses file, panggilan tool, pengecekan permission, memori, logging."},
+   ex:{en:"The AI model is just the brain. The harness is the entire body — reading files, running actions, asking for permission when needed, tracking what happened. The brain thinks. The harness acts.",id:"Model AI hanyalah otaknya. Harness adalah seluruh tubuhnya — membaca file, menjalankan tindakan, meminta permission saat diperlukan, melacak apa yang terjadi. Otak berpikir. Harness bertindak."},
+   u:"https://www.anthropic.com/research/building-effective-agents"},
+
+  {w:3,lv:"builder",n:"Agent Loop",
+   e:{en:"The cycle that keeps an AI agent working: think → act → observe result → think again. Repeats until the task is complete.",id:"Siklus yang membuat AI agent terus bekerja: pikir → bertindak → amati hasil → pikir lagi. Berulang sampai task selesai."},
+   ex:{en:"You ask Claude to organize 500 files into a logical folder structure. It tries a structure, sees what doesn't work, adjusts, tries again. That cycle — without you prompting each step — is the agent loop.",id:"Kamu meminta Claude mengorganisir 500 file ke dalam struktur folder yang logis. Dia mencoba satu struktur, melihat apa yang tidak berhasil, menyesuaikan, mencoba lagi. Siklus itu — tanpa kamu mendorong setiap langkah — adalah agent loop."},
+   u:"https://www.anthropic.com/research/building-effective-agents"},
+
+  {w:3,lv:"builder",n:"Tool & Function Calling",
+   e:{en:"AI calling external functions — querying databases, sending requests, running scripts — rather than just describing what you could do.",id:"AI memanggil fungsi eksternal — mengquery database, mengirim request, menjalankan script — daripada hanya mendeskripsikan apa yang bisa kamu lakukan."},
+   ex:{en:"Instead of telling you 'you should check the analytics dashboard,' Claude calls the analytics API directly and returns the actual numbers.",id:"Daripada memberitahumu 'kamu harus memeriksa dashboard analytics,' Claude memanggil API analytics langsung dan mengembalikan angka yang sebenarnya."},
+   u:"https://platform.claude.com/docs/en/build-with-claude/tool-use"},
+
+  {w:3,lv:"builder",n:"Embedding",
+   e:{en:"Converting text into numbers that represent meaning — so similar concepts cluster together. The foundation of semantic search.",id:"Mengonversi teks menjadi angka yang merepresentasikan makna — sehingga konsep serupa berkelompok bersama. Fondasi dari semantic search."},
+   ex:{en:"You search 'team sync notes' and find 'weekly standup,' 'Monday check-in,' 'status update call' — the system understood your intent, not just matched your exact words.",id:"Kamu mencari 'catatan sinkronisasi tim' dan menemukan 'standup mingguan,' 'check-in Senin,' 'panggilan pembaruan status' — sistem memahami maksudmu, tidak hanya mencocokkan kata-katamu yang persis."},
+   u:"https://platform.claude.com/docs/en/build-with-claude/tool-use"},
+
+  {w:3,lv:"builder",n:"Permission Modes",
+   e:{en:"Settings that control how autonomously Claude operates — from always asking before acting to full independence.",id:"Pengaturan yang mengontrol seberapa otonom Claude beroperasi — dari selalu bertanya sebelum bertindak hingga kemandirian penuh."},
+   ex:{en:"Default mode: Claude asks before deleting, moving, or overwriting anything. Bypass mode: Claude acts without confirmation. Start cautious, open up as you learn to trust the task scope.",id:"Mode default: Claude bertanya sebelum menghapus, memindahkan, atau menimpa apapun. Mode bypass: Claude bertindak tanpa konfirmasi. Mulai hati-hati, buka saat kamu belajar mempercayai scope task."},
+   u:"https://code.claude.com/docs/en/permissions"},
+
+  {w:3,lv:"builder",n:"Permission Check",
+   e:{en:"A safety layer inserted before any consequential action — checking against rules before the AI decides something is fine on its own judgment.",id:"Lapisan keamanan yang disisipkan sebelum tindakan konsekuensial apapun — memeriksa terhadap aturan sebelum AI memutuskan sesuatu baik-baik saja berdasarkan penilaiannya sendiri."},
+   ex:{en:"Like a 'confirm before sending' dialog for actions with real consequences — automated, layered, and not skippable based on the AI's confidence level.",id:"Seperti dialog 'konfirmasi sebelum mengirim' untuk tindakan dengan konsekuensi nyata — otomatis, berlapis, dan tidak bisa dilewati berdasarkan tingkat kepercayaan AI."},
+   u:"https://code.claude.com/docs/en/permissions"},
+
+  {w:3,lv:"builder",n:"CLAUDE.md",
+   e:{en:"A file at the root of your project that Claude reads first every session — your standing instructions, context, preferences.",id:"File di root projectmu yang Claude baca pertama setiap sesi — instruksi tetap, konteks, preferensimu."},
+   ex:{en:"Like an onboarding document for a new colleague, except they read it at the start of every working day and remember every word.",id:"Seperti dokumen onboarding untuk kolega baru, kecuali mereka membacanya di awal setiap hari kerja dan mengingat setiap kata."},
+   u:"https://code.claude.com/docs/en/memory"},
+
+  {w:3,lv:"builder",n:"Session",
+   e:{en:"A continuous Claude Code conversation. You can pause and resume — Claude picks up from where it left off.",id:"Percakapan Claude Code yang berkelanjutan. Kamu bisa pause dan melanjutkan — Claude melanjutkan dari tempat terakhir."},
+   ex:{en:"You work on a document reorganization task before lunch. You pause. You come back after calls. Claude remembers exactly what it was doing and continues.",id:"Kamu mengerjakan task reorganisasi dokumen sebelum makan siang. Kamu pause. Kamu kembali setelah panggilan. Claude ingat persis apa yang sedang dilakukannya dan melanjutkan."},
+   u:"https://code.claude.com/docs/en/sessions"},
+
+  {w:3,lv:"builder",n:"Memory",
+   e:{en:"Claude Code persists what it learns across sessions — your naming conventions, project structure, preferences — without you repeating yourself.",id:"Claude Code mempertahankan apa yang dipelajari lintas sesi — konvensi penamaan, struktur project, preferensimu — tanpa kamu mengulang diri."},
+   ex:{en:"Tell Claude once: 'always write headers in title case and keep summaries under 150 words.' It applies that in every future session without prompting.",id:"Beritahu Claude sekali: 'selalu tulis header dalam title case dan jaga ringkasan di bawah 150 kata.' Dia menerapkan itu di setiap sesi berikutnya tanpa dorongan."},
+   u:"https://code.claude.com/docs/en/memory"},
+
+  {w:3,lv:"builder",n:"Git Integration",
+   e:{en:"Claude Code can read, edit, and commit to version control automatically — understanding your branch structure, opening pull requests.",id:"Claude Code bisa membaca, mengedit, dan commit ke version control secara otomatis — memahami struktur branch, membuka pull request."},
+   ex:{en:"Claude writes a change, adds a clear commit message describing what and why, and opens a pull request — without you touching the terminal once.",id:"Claude menulis perubahan, menambahkan pesan commit yang jelas mendeskripsikan apa dan mengapa, dan membuka pull request — tanpa kamu menyentuh terminal sekali pun."},
+   u:"https://code.claude.com/docs/en/overview"},
+
+  {w:3,lv:"builder",n:"Slash Commands",
+   e:{en:"Built-in shortcuts in Claude Code. /compact shrinks the conversation when it gets long. /clear resets it. /loop repeats a task.",id:"Pintasan built-in di Claude Code. /compact memperkecil percakapan saat menjadi panjang. /clear meresetnya. /loop mengulang task."},
+   ex:{en:"After a long session, /compact is the most useful command — it summarizes the history so Claude can keep working without hitting context limits.",id:"Setelah sesi yang panjang, /compact adalah perintah yang paling berguna — merangkum riwayat agar Claude bisa terus bekerja tanpa mencapai batas konteks."},
+   u:"https://code.claude.com/docs/en/slash-commands"},
+
+  {w:3,lv:"builder",n:"Install Claude Code",
+   e:{en:"One command in your terminal. Curl on Mac/Linux. Winget on Windows. Five minutes, start to finish.",id:"Satu perintah di terminalmu. Curl di Mac/Linux. Winget di Windows. Lima menit, dari awal sampai selesai."},
+   ex:{en:"Like downloading an app, but in your terminal instead of an app store. One command, one confirm, and you're in.",id:"Seperti mengunduh aplikasi, tapi di terminalmu daripada app store. Satu perintah, satu konfirmasi, dan kamu siap."},
+   u:"https://code.claude.com/docs/en/setup"},
+
+  {w:3,lv:"builder",n:"claude (the command)",
+   e:{en:"The single word you type to start Claude Code in any project folder.",id:"Satu kata yang kamu ketik untuk memulai Claude Code di folder project manapun."},
+   ex:{en:"Navigate to your project folder, type 'claude,' press enter. Claude Code wakes up in the context of that specific project.",id:"Navigasi ke folder projectmu, ketik 'claude,' tekan enter. Claude Code bangun dalam konteks project spesifik tersebut."},
+   u:"https://code.claude.com/docs/en/quickstart"},
+
+  /* W4 BUILDER */
+  {w:4,lv:"builder",n:"Claude Cowork",
+   e:{en:"A desktop tool for non-developers to automate file and task work in plain language — no code required.",id:"Tool desktop untuk non-developer agar bisa mengotomatisasi pekerjaan file dan task dalam bahasa biasa — tidak perlu kode."},
+   ex:{en:"You describe 'compile all client feedback emails from this month into a structured weekly report' — Cowork does it without a single line of code from you.",id:"Kamu mendeskripsikan 'kompilasi semua email feedback klien dari bulan ini menjadi laporan mingguan terstruktur' — Cowork melakukannya tanpa satu baris kode dari kamu."},
+   u:"https://anthropic.skilljar.com/introduction-to-claude-cowork"},
+
+  {w:4,lv:"builder",n:"Plan Mode",
+   e:{en:"Claude proposes a step-by-step plan before taking any action. You review, approve or edit, then it executes.",id:"Claude mengusulkan rencana langkah demi langkah sebelum mengambil tindakan apapun. Kamu meninjau, menyetujui atau mengedit, baru dia mengeksekusi."},
+   ex:{en:"Before Claude restructures your entire folder system, it shows you: 'Here's what I'll move, where it'll go, and what I'll rename.' You say yes, and only then does it proceed.",id:"Sebelum Claude merestrukturisasi seluruh sistem foldermu, dia menunjukkan: 'Ini yang akan saya pindahkan, ke mana akan pergi, dan apa yang akan saya ganti namanya.' Kamu bilang ya, dan hanya kemudian dia melanjutkan."},
+   u:"https://code.claude.com/docs/en/plan-mode"},
+
+  {w:4,lv:"builder",n:"TodoWrite",
+   e:{en:"A planning tool Claude uses to maintain its own task list during complex work — so it doesn't lose track of the original goal.",id:"Tool perencanaan yang Claude gunakan untuk mempertahankan daftar tugasnya sendiri selama pekerjaan kompleks — agar tidak kehilangan jejak tujuan awal."},
+   ex:{en:"Like a sticky note Claude writes for itself mid-task. 'Still need to: check formatting, verify all links, run spell check' — so the end of a long task is as complete as the beginning.",id:"Seperti catatan tempel yang Claude tulis untuk dirinya sendiri di tengah task. 'Masih perlu: periksa pemformatan, verifikasi semua tautan, jalankan pemeriksaan ejaan' — agar akhir task yang panjang selengkap awalnya."},
+   u:"https://www.anthropic.com/research/building-effective-agents"},
+
+  {w:4,lv:"builder",n:"Routines",
+   e:{en:"Scheduled tasks Claude runs automatically — morning summaries, weekly reports, recurring checks — without you manually triggering them.",id:"Task terjadwal yang Claude jalankan secara otomatis — ringkasan pagi, laporan mingguan, pengecekan rutin — tanpa kamu memicunya secara manual."},
+   ex:{en:"Every Friday at 4pm, Claude compiles the week's project updates into a clean status report and saves it to your shared folder. You just find it there.",id:"Setiap Jumat pukul 16.00, Claude mengkompilasi pembaruan project minggu ini menjadi laporan status yang bersih dan menyimpannya ke folder bersamamu. Kamu hanya menemukannya di sana."},
+   u:"https://code.claude.com/docs/en/overview"},
+
+  /* W5 ADVANCED */
+  {w:5,lv:"advanced",n:"Agent Skills",
+   e:{en:"Reusable instruction sets stored as folders. Teach Claude a workflow once — it loads and applies that workflow automatically whenever it encounters the matching task.",id:"Set instruksi reusable yang disimpan sebagai folder. Ajarkan Claude satu workflow sekali — dia memuat dan menerapkan workflow tersebut secara otomatis setiap kali menemukan task yang cocok."},
+   ex:{en:"You build a 'Meeting Summary' skill once: format, what to capture, how to handle action items. Every future meeting summary automatically follows that structure.",id:"Kamu membangun skill 'Ringkasan Meeting' sekali: format, apa yang ditangkap, cara menangani action item. Setiap ringkasan meeting di masa depan secara otomatis mengikuti struktur itu."},
+   u:"https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills"},
+
+  {w:5,lv:"advanced",n:"SKILL.md",
+   e:{en:"The single file inside a Skill folder that defines what the skill does, what triggers it, and exactly how to execute it.",id:"File tunggal di dalam folder Skill yang mendefinisikan apa yang dilakukan skill, apa yang memicunya, dan persis bagaimana mengeksekusinya."},
+   ex:{en:"Like a process document for your team — but for Claude. It reads this before handling that type of task, every time, without you sending it again.",id:"Seperti dokumen proses untuk timmu — tapi untuk Claude. Dia membaca ini sebelum menangani jenis task tersebut, setiap saat, tanpa kamu mengirimkannya lagi."},
+   u:"https://github.com/anthropics/skills"},
+
+  {w:5,lv:"advanced",n:"Skill Loading",
+   e:{en:"Claude loads a lightweight skill catalog first (name + one-line description), then pulls the full instructions only for the skill it actually needs to use.",id:"Claude memuat katalog skill ringan terlebih dahulu (nama + deskripsi satu baris), kemudian menarik instruksi lengkap hanya untuk skill yang benar-benar perlu digunakan."},
+   ex:{en:"Like a library that shows you a card catalog first, then retrieves the actual book only when you request it — not loading everything at once.",id:"Seperti perpustakaan yang menunjukkan katalog kartu terlebih dahulu, kemudian mengambil buku yang sebenarnya hanya ketika kamu memintanya — tidak memuat segalanya sekaligus."},
+   u:"https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills"},
+
+  {w:5,lv:"advanced",n:"Subagents",
+   e:{en:"Separate agents Claude spins up to handle focused sub-tasks in parallel — keeping the main context clean and efficient.",id:"Agent terpisah yang Claude jalankan untuk menangani sub-task fokus secara paralel — menjaga konteks utama tetap bersih dan efisien."},
+   ex:{en:"Claude handles a comprehensive audit by delegating: one sub-agent checks all links, one reviews formatting, one fact-checks data — all running simultaneously, returning only their results.",id:"Claude menangani audit komprehensif dengan mendelegasikan: satu sub-agent memeriksa semua tautan, satu meninjau pemformatan, satu memeriksa fakta data — semua berjalan bersamaan, hanya mengembalikan hasilnya."},
+   u:"https://code.claude.com/docs/en/subagents"},
+
+  {w:5,lv:"advanced",n:"Hooks",
+   e:{en:"Auto-triggered commands that run before or after Claude takes specific actions — quality gates that happen automatically.",id:"Perintah yang dipicu otomatis yang berjalan sebelum atau setelah Claude mengambil tindakan spesifik — quality gate yang terjadi secara otomatis."},
+   ex:{en:"You configure: 'always create a version backup before editing any file.' That runs every time without you remembering to ask for it.",id:"Kamu mengkonfigurasi: 'selalu buat backup versi sebelum mengedit file apapun.' Itu berjalan setiap kali tanpa kamu ingat untuk memintanya."},
+   u:"https://code.claude.com/docs/en/hooks"},
+
+  {w:5,lv:"advanced",n:"Context Compact",
+   e:{en:"When a conversation gets too long and approaches memory limits, the system automatically compresses it — trimming low-value content first, summarizing if that's not enough.",id:"Ketika percakapan menjadi terlalu panjang dan mendekati batas memori, sistem secara otomatis mengompresnya — memangkas konten bernilai rendah terlebih dahulu, merangkum jika itu tidak cukup."},
+   ex:{en:"Like an email client that auto-archives old messages when your inbox gets full — keeping what's recent and relevant while compressing what isn't needed right now.",id:"Seperti klien email yang secara otomatis mengarsipkan pesan lama saat inboxmu penuh — menyimpan yang terbaru dan relevan sambil mengompres yang tidak diperlukan saat ini."},
+   u:"https://code.claude.com/docs/en/overview"},
+
+  {w:5,lv:"advanced",n:"System Prompt Assembly",
+   e:{en:"The instructions Claude receives at the start of every session — assembled dynamically from modules based on context, not hardcoded as a single static block.",id:"Instruksi yang Claude terima di awal setiap sesi — dirakit secara dinamis dari modul berdasarkan konteks, tidak dikodekan keras sebagai satu blok statis."},
+   ex:{en:"Like a context briefing that auto-generates before each working session: your role, today's relevant constraints, active project context — assembled fresh, not copy-pasted.",id:"Seperti briefing konteks yang auto-generate sebelum setiap sesi kerja: peranmu, batasan relevan hari ini, konteks project aktif — dirakit baru, tidak copy-paste."},
+   u:"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"},
+
+  {w:5,lv:"advanced",n:"Error Recovery",
+   e:{en:"When things go wrong — network issues, context overflow, truncated output — Claude retries, degrades gracefully, and only gives up as a genuine last resort.",id:"Ketika ada yang salah — masalah jaringan, context overflow, output terpotong — Claude mencoba lagi, menurun dengan baik, dan hanya menyerah sebagai pilihan terakhir yang sesungguhnya."},
+   ex:{en:"Like auto-reconnect after a dropped connection. Claude is designed to keep working through minor failures rather than stopping and requiring you to restart the entire task.",id:"Seperti auto-reconnect setelah koneksi terputus. Claude dirancang untuk terus bekerja melewati kegagalan kecil daripada berhenti dan mengharuskan kamu memulai ulang seluruh task."},
+   u:"https://www.anthropic.com/research/building-effective-agents"},
+
+  {w:5,lv:"advanced",n:"Plugins",
+   e:{en:"Extensions that add new capabilities to Claude Code — new slash commands, integrations, specialized tools.",id:"Ekstensi yang menambahkan kemampuan baru ke Claude Code — slash command baru, integrasi, tool khusus."},
+   ex:{en:"Like browser extensions — each one adds a specific function without requiring you to rebuild the whole system.",id:"Seperti ekstensi browser — masing-masing menambahkan fungsi spesifik tanpa mengharuskan kamu membangun ulang seluruh sistem."},
+   u:"https://code.claude.com/docs/en/plugins"},
+
+  {w:5,lv:"advanced",n:"Anthropic Cookbook",
+   e:{en:"Anthropic's official GitHub repository of working code examples for building with Claude.",id:"Repositori GitHub resmi Anthropic berisi contoh kode yang berfungsi untuk membangun dengan Claude."},
+   ex:{en:"If you want to build something specific with Claude — a summarization pipeline, a classification system, a chatbot — there's likely a working example already in here.",id:"Jika kamu ingin membangun sesuatu yang spesifik dengan Claude — pipeline ringkasan, sistem klasifikasi, chatbot — kemungkinan besar ada contoh yang berfungsi sudah di sini."},
+   u:"https://github.com/anthropics/anthropic-cookbook"},
+
+  /* W6 ADVANCED */
+  {w:6,lv:"advanced",n:"Tools",
+   e:{en:"Specific functions Claude can call to take actions — search the web, read a file, write a file, call an API. Each does one thing well.",id:"Fungsi spesifik yang bisa Claude panggil untuk mengambil tindakan — mencari web, membaca file, menulis file, memanggil API. Masing-masing melakukan satu hal dengan baik."},
+   ex:{en:"In one task, Claude might use a 'search' tool, then a 'read document' tool, then a 'write summary' tool — picking the right instrument for each step.",id:"Dalam satu task, Claude mungkin menggunakan tool 'pencarian', kemudian tool 'baca dokumen', kemudian tool 'tulis ringkasan' — memilih instrumen yang tepat untuk setiap langkah."},
+   u:"https://platform.claude.com/docs/en/build-with-claude/tool-use"},
+
+  {w:6,lv:"advanced",n:"MCP (Model Context Protocol)",
+   e:{en:"An open standard for connecting Claude to external systems — your files, calendars, databases, productivity tools. Works across AI tools, not just Claude.",id:"Standar terbuka untuk menghubungkan Claude ke sistem eksternal — file, kalender, database, tool produktivitas kamu. Bekerja di berbagai tool AI, tidak hanya Claude."},
+   ex:{en:"With MCP, Claude can read your Drive, check your calendar for conflicts, pull relevant Slack messages, and write a meeting prep document — all in one request.",id:"Dengan MCP, Claude bisa membaca Drive-mu, memeriksa kalender untuk konflik, menarik pesan Slack yang relevan, dan menulis dokumen persiapan meeting — semuanya dalam satu permintaan."},
+   u:"https://modelcontextprotocol.io"},
+
+  {w:6,lv:"advanced",n:"MCP Server",
+   e:{en:"An individual connector that plugs Claude into one specific external system. Install multiple servers to stack capabilities.",id:"Konektor individual yang menghubungkan Claude ke satu sistem eksternal spesifik. Install beberapa server untuk menumpuk kemampuan."},
+   ex:{en:"Install the Google Drive connector → Claude can read your Drive. Install the Notion connector → Claude can read and write to Notion. Stack three connectors, multiply what's possible.",id:"Install konektor Google Drive → Claude bisa membaca Drive-mu. Install konektor Notion → Claude bisa membaca dan menulis ke Notion. Stack tiga konektor, gandakan apa yang mungkin."},
+   u:"https://code.claude.com/docs/en/mcp"},
+
+  {w:6,lv:"advanced",n:"Agent Teams",
+   e:{en:"Multiple AI agents working collaboratively on a task — communicating, sharing context, aware of each other's progress.",id:"Beberapa AI agent bekerja secara kolaboratif pada suatu task — berkomunikasi, berbagi konteks, sadar akan progres satu sama lain."},
+   ex:{en:"One agent researches the brief, one drafts the document, one quality-checks it against requirements — they share notes throughout and produce the finished output together.",id:"Satu agent meneliti brief, satu men-draft dokumen, satu memeriksa kualitas terhadap persyaratan — mereka berbagi catatan sepanjang waktu dan menghasilkan output akhir bersama."},
+   u:"https://www.anthropic.com/research/building-effective-agents"},
+
+  {w:6,lv:"advanced",n:"Autonomous Agents",
+   e:{en:"Agents that proactively claim and execute tasks from a shared queue when conditions are met — without being assigned each task manually.",id:"Agent yang secara proaktif mengklaim dan mengeksekusi task dari antrian bersama ketika kondisi terpenuhi — tanpa ditugaskan setiap task secara manual."},
+   ex:{en:"Like a colleague who checks the shared task board each morning and self-assigns whatever is ready — without waiting to be told what to work on next.",id:"Seperti kolega yang memeriksa papan task bersama setiap pagi dan self-assign apapun yang siap — tanpa menunggu diberitahu apa yang harus dikerjakan selanjutnya."},
+   u:"https://www.anthropic.com/research/building-effective-agents"},
+
+  {w:6,lv:"advanced",n:"Worktrees",
+   e:{en:"Run multiple Claude agents on different branches of a project simultaneously. Each agent has its own isolated workspace.",id:"Jalankan beberapa Claude agent di cabang project yang berbeda secara bersamaan. Setiap agent memiliki workspace terisolasi miliknya."},
+   ex:{en:"While Claude refines the introduction section in one branch, another instance works on the appendix in a different branch. Neither interferes with the other.",id:"Sementara Claude menyempurnakan bagian pendahuluan di satu cabang, instance lain mengerjakan lampiran di cabang berbeda. Tidak ada yang mengganggu yang lain."},
+   u:"https://code.claude.com/docs/en/worktrees"},
+
+  {w:6,lv:"advanced",n:"Headless Mode",
+   e:{en:"Claude Code running without a visible interface — for automation, scheduled pipelines, or background jobs that don't need human oversight at runtime.",id:"Claude Code berjalan tanpa interface yang terlihat — untuk otomasi, pipeline terjadwal, atau pekerjaan latar belakang yang tidak memerlukan pengawasan manusia saat runtime."},
+   ex:{en:"Every night, Claude processes a backlog of incoming requests, categorizes them, drafts responses, and flags the urgent ones — without anyone manually starting it.",id:"Setiap malam, Claude memproses backlog permintaan yang masuk, mengkategorikannya, men-draft respons, dan menandai yang mendesak — tanpa ada yang memulainya secara manual."},
+   u:"https://code.claude.com/docs/en/headless"},
+
+  {w:6,lv:"advanced",n:"Prompt Caching",
+   e:{en:"Reusing the same prompt prefix across requests saves cost and speeds up responses — Claude doesn't reprocess what it already handled.",id:"Menggunakan kembali prefix prompt yang sama lintas permintaan menghemat biaya dan mempercepat respons — Claude tidak memproses ulang apa yang sudah ditangani."},
+   ex:{en:"If every request starts with the same 2,000-word brief, caching means Claude reads that once per session — not once per message. Significant cost difference at scale.",id:"Jika setiap permintaan dimulai dengan brief 2.000 kata yang sama, caching berarti Claude membaca itu sekali per sesi — bukan sekali per pesan. Perbedaan biaya yang signifikan dalam skala."},
+   u:"https://platform.claude.com/docs/en/build-with-claude/prompt-caching"},
+
+  {w:6,lv:"advanced",n:"Comprehensive Agent",
+   e:{en:"A fully integrated agent where loop, tools, memory, skills, teams, and external connections all work together as one coherent system.",id:"Agent yang sepenuhnya terintegrasi di mana loop, tools, memori, skill, tim, dan koneksi eksternal semua bekerja bersama sebagai satu sistem yang koheren."},
+   ex:{en:"A Claude agent that reads incoming emails, identifies action items, updates your task list, drafts responses for your review, and posts a daily digest to your team channel — one system, running continuously.",id:"Agent Claude yang membaca email masuk, mengidentifikasi action item, memperbarui daftar tugasmu, men-draft respons untuk ditinjau, dan memposting digest harian ke channel timmu — satu sistem, berjalan terus."},
+   u:"https://www.anthropic.com/research/building-effective-agents"},
+
+  /* ALWAYS */
+  {w:0,lv:"foundation",n:"Anthropic Academy",
+   e:{en:"Anthropic's free official learning platform. Structured courses with assessments and completion certificates.",id:"Platform belajar resmi gratis Anthropic. Kursus terstruktur dengan penilaian dan sertifikat penyelesaian."},
+   ex:{en:"Think of it as the official curriculum behind this guide — the formal, assessed version of what's synthesized here. Free to access with any email.",id:"Anggap sebagai kurikulum resmi di balik panduan ini — versi formal yang dinilai dari apa yang disintesis di sini. Gratis diakses dengan email apapun."},
+   u:"https://anthropic.skilljar.com"},
+
+  {w:0,lv:"advanced",n:"CCA-F (Certified Architect)",
+   e:{en:"Claude Certified Architect – Foundations. A proctored professional exam. Normally $99, free for employees of Anthropic partner companies.",id:"Claude Certified Architect – Foundations. Ujian profesional yang diawasi. Normalnya $99, gratis untuk karyawan perusahaan mitra Anthropic."},
+   ex:{en:"The formal certification for Claude expertise — beyond course completion certificates. Covers agentic architecture, MCP, Claude Code, prompting, and context management.",id:"Sertifikasi formal untuk keahlian Claude — melampaui sertifikat penyelesaian kursus. Mencakup arsitektur agentic, MCP, Claude Code, prompting, dan manajemen konteks."},
+   u:"https://anthropic.skilljar.com"}
 ];
 
-let lang = localStorage.getItem('lang') || 'en';
-let tab = 'path';
-let activeFilter = "all";
-let query = "";
-let openWeek = null;
+/* ─── state ───────────────────────────────────────────── */
+let lang=localStorage.getItem('mlb-lang')||'en';
+let tab='path',lvF='all',wkF='all',q='',openW=null;
+const $=id=>document.getElementById(id);
+const tid=n=>'tr-'+n.replace(/[^a-zA-Z0-9]/g,'_');
 
-function termId(name) { return "term-" + name.replace(/[^a-zA-Z0-9]/g, '_'); }
-function getStr(obj) { return typeof obj === 'string' ? obj : (obj[lang] || obj.en); }
-
-function renderHero() {
-  const t = i18n[lang];
-  document.getElementById('t-eyebrow').textContent = t.eyebrow;
-  document.getElementById('t-title').innerHTML = t.title[0] + '<span class="em">' + t.title[1] + '</span>' + t.title[2];
-  document.getElementById('t-lede').textContent = t.lede;
-  document.getElementById('t-tab-path').textContent = t.tabPath;
-  document.getElementById('t-tab-glossary').textContent = t.tabGloss;
-  document.getElementById('t-path-h').textContent = t.pathH;
-  document.getElementById('t-path-sub').textContent = t.pathSub;
-  document.getElementById('t-gloss-h').textContent = t.glossH;
-  document.getElementById('t-gloss-sub').textContent = t.glossSub;
-  document.getElementById('q').placeholder = t.searchPlaceholder;
-  document.getElementById('t-foot1').textContent = t.foot1;
-  document.getElementById('t-foot2').textContent = t.foot2;
-  document.documentElement.lang = lang;
+/* ─── hero ────────────────────────────────────────────── */
+function renderHero(){
+  const s=S[lang];
+  $('t-ey').textContent=s.ey;
+  $('t-h1').innerHTML=s.h1[0]+'<span class="em">'+s.h1[1]+'</span>'+s.h1[2];
+  $('t-lede').textContent=s.lede;
+  $('t-tp').textContent=s.tp; $('t-tg').textContent=s.tg;
+  $('t-ph').textContent=s.ph; $('t-ps').textContent=s.ps;
+  $('t-lf').textContent=s.lf; $('t-lb').textContent=s.lb; $('t-la').textContent=s.la;
+  $('t-gh').textContent=s.gh; $('t-gs').textContent=s.gs;
+  $('t-fl').textContent=s.fl; $('t-fw').textContent=s.fw;
+  $('q').placeholder=lang==='en'?'Search any term — MCP, context, embedding, routines…':'Cari istilah — MCP, context, embedding, routines…';
+  $('t-f1').textContent=s.f1; $('t-f2').textContent=s.f2;
+  document.documentElement.lang=lang;
 }
 
-function renderWeeks() {
-  const t = i18n[lang];
-  document.getElementById("weeks").innerHTML = weeks.map(w => {
-    const weekTerms = terms.filter(tm => tm.w === w.n);
-    const chips = weekTerms.map(tm =>
-      '<button class="term-chip" onclick="jumpToTerm(\'' + tm.n.replace(/'/g, "\\'") + '\')">' + tm.n + '</button>'
-    ).join('');
-    const takeawayItems = w.takeaways[lang].map((tk, i) =>
-      '<li class="takeaway"><span class="takeaway-num">' + (i + 1).toString().padStart(2, '0') + '</span><span>' + tk + '</span></li>'
-    ).join('');
-    return `
-      <div class="week-mod ${openWeek === w.n ? 'open' : ''}" id="week-${w.n}">
-        <button class="week-head" onclick="toggleWeek(${w.n})">
-          <span class="week-badge">${t.filterWeek.toUpperCase()} ${w.n}</span>
-          <div class="week-titles">
-            <p class="week-course">${w.course}</p>
-            <p class="week-hint">${w.hint[lang]}</p>
-          </div>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="week-body">
-          <div class="week-divider"></div>
-          <p class="week-section-label">${t.learn}</p>
-          <p class="week-desc">${w.desc[lang]}</p>
-          <p class="week-section-label">${t.takeaways}</p>
-          <ul class="takeaways">${takeawayItems}</ul>
-          <div class="week-output">
-            <p class="week-output-label">${t.output}</p>
-            <p class="week-output-text">${w.output[lang]}</p>
-          </div>
-          <p class="week-section-label">${t.terms} (${weekTerms.length})</p>
-          <div class="term-chips">${chips}</div>
-          <div class="week-fallback">
-            <p class="week-fallback-text">${t.fallbackText}</p>
-            <a href="${w.url}" class="week-cta" target="_blank" rel="noopener">
-              ${t.cta}
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
-            </a>
-          </div>
+/* ─── weeks ───────────────────────────────────────────── */
+function renderWeeks(){
+  const s=S[lang];
+  $('weeks').innerHTML=W.map(w=>{
+    const wts=T.filter(t=>t.w===w.n);
+    const chips=wts.map(t=>'<button class="chip" onclick="jumpToTerm(\''+t.n.replace(/'/g,"\\'")+'\')">'+t.n+'</button>').join('');
+    const tklist=w.tks[lang].map((tk,i)=>'<li class="tkitem"><span class="tknum">0'+(i+1)+'</span><span>'+tk+'</span></li>').join('');
+    return `<div class="wmod ${openW===w.n?'open':''}" id="wk-${w.n}">
+      <button class="whead" onclick="togW(${w.n})">
+        <span class="wbadge">${s.week.toUpperCase()} ${w.n}</span>
+        <div class="wtitles">
+          <p class="wconcept">${w.title[lang]}</p>
+          <p class="whint">${w.hint[lang]}</p>
+        </div>
+        <svg class="chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="wbody">
+        <div class="wdiv"></div>
+        <p class="slabel">${s.learn}</p>
+        <p class="wdesc">${w.desc[lang]}</p>
+        <p class="slabel">${s.tks}</p>
+        <ul class="tklist">${tklist}</ul>
+        <div class="wout">
+          <p class="wout-l">${s.outp}</p>
+          <p class="wout-t">${w.out[lang]}</p>
+        </div>
+        <p class="slabel">${s.terms} (${wts.length})</p>
+        <div class="chips">${chips}</div>
+        <div class="sq">
+          <p class="sq-label">${s.sq}</p>
+          <p class="sq-course">${s.sqsub}</p>
+          <a href="${w.url}" class="sq-cta" target="_blank" rel="noopener">
+            ${s.sqcta} — ${w.course}
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </a>
         </div>
       </div>
-    `;
+    </div>`;
   }).join('');
 }
 
-function toggleWeek(n) {
-  openWeek = openWeek === n ? null : n;
-  renderWeeks();
-  if (openWeek === n) {
-    setTimeout(() => {
-      const el = document.getElementById('week-' + n);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
-  }
+/* ─── pills ───────────────────────────────────────────── */
+function renderPills(){
+  const s=S[lang];
+  $('pills-lv').innerHTML=[
+    {v:'all',l:s.all,c:'a0'},{v:'foundation',l:s.foundation,c:'af'},
+    {v:'builder',l:s.builder,c:'ab'},{v:'advanced',l:s.advanced,c:'aa'}
+  ].map(o=>`<button class="pill ${lvF===o.v?o.c:''}" onclick="setLv('${o.v}')">${o.l}</button>`).join('');
+  $('pills-wk').innerHTML=[
+    {v:'all',l:s.all},{v:'w1',l:s.week+' 1'},{v:'w2',l:s.week+' 2'},
+    {v:'w3',l:s.week+' 3'},{v:'w4',l:s.week+' 4'},{v:'w5',l:s.week+' 5'},
+    {v:'w6',l:s.week+' 6'},{v:'w0',l:s.always}
+  ].map(o=>`<button class="pill ${wkF===o.v?'aw':''}" onclick="setWk('${o.v}')">${o.l}</button>`).join('');
 }
 
-function renderPills() {
-  const t = i18n[lang];
-  const opts = [
-    { v: "all", label: t.filterAll },
-    { v: "w1", label: t.filterWeek + " 1" },
-    { v: "w2", label: t.filterWeek + " 2" },
-    { v: "w3", label: t.filterWeek + " 3" },
-    { v: "w4", label: t.filterWeek + " 4" },
-    { v: "w5", label: t.filterWeek + " 5" },
-    { v: "w6", label: t.filterWeek + " 6" },
-    { v: "w0", label: t.filterAlways }
-  ];
-  document.getElementById("pills").innerHTML = opts.map(f =>
-    '<button class="pill ' + (activeFilter === f.v ? 'active' : '') + '" onclick="setFilter(\'' + f.v + '\')">' + f.label + '</button>'
-  ).join('');
-}
-
-function renderCards() {
-  const t = i18n[lang];
-  const filtered = terms.filter(tm => {
-    let filterOk = true;
-    if (activeFilter !== "all") {
-      const n = parseInt(activeFilter.substring(1));
-      filterOk = tm.w === n;
-    }
-    const q = query.toLowerCase().trim();
-    const qOk = !q || tm.n.toLowerCase().includes(q) || tm.e[lang].toLowerCase().includes(q);
-    return filterOk && qOk;
+/* ─── cards ───────────────────────────────────────────── */
+function renderCards(){
+  const s=S[lang];
+  const fil=T.filter(t=>{
+    const lOk=lvF==='all'||t.lv===lvF;
+    const wNum=wkF==='all'?-1:parseInt(wkF.replace('w',''),10);
+    const wOk=wkF==='all'||t.w===wNum;
+    const sq=q.toLowerCase().trim();
+    const qOk=!sq||t.n.toLowerCase().includes(sq)||t.e[lang].toLowerCase().includes(sq)||t.ex[lang].toLowerCase().includes(sq);
+    return lOk&&wOk&&qOk;
   });
-  document.getElementById("count").textContent = filtered.length + " " + (filtered.length === 1 ? t.term : t.terms2);
-  const container = document.getElementById("cards");
-  if (filtered.length === 0) {
-    container.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m8 8 6 6"/></svg><p style="margin:4px 0 0;">' + t.noMatch + '</p></div>';
-    return;
-  }
-  container.innerHTML = filtered.map(tm => {
-    const weekLabel = tm.w === 0 ? t.filterAlways.toUpperCase() : t.filterWeek.toUpperCase() + " " + tm.w;
-    return `
-      <div class="card" id="${termId(tm.n)}">
-        <div class="card-head">
-          <p class="card-title">${tm.n}</p>
-          <span class="card-week">${weekLabel}</span>
+  $('gcount').textContent=fil.length+' '+(fil.length===1?s.tm:s.tms);
+  const con=$('cards');
+  if(!fil.length){con.innerHTML='<div class="empty">'+s.none+'</div>';return;}
+  con.innerHTML=fil.map(t=>{
+    const wl=t.w===0?s.always.toUpperCase():s.week.toUpperCase()+' '+t.w;
+    return `<div class="card" id="${tid(t.n)}">
+      <div class="ctop">
+        <p class="ctitle">${t.n}</p>
+        <div class="cbadges">
+          <span class="cwk">${wl}</span>
+          <span class="clv ${t.lv}">${S[lang][t.lv]||t.lv}</span>
         </div>
-        <p class="card-eli5">${tm.e[lang]}</p>
-        <a href="${tm.u}" class="card-link" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
-          ${t.readSrc}
-        </a>
       </div>
-    `;
+      <p class="celi">${t.e[lang]}</p>
+      <button class="cexbtn" onclick="togEx(this)">${s.ex}</button>
+      <p class="cex">${t.ex[lang]}</p>
+      <a href="${t.u}" class="csrc" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+        ${s.src}
+      </a>
+    </div>`;
   }).join('');
 }
 
-function setLang(l) {
-  lang = l;
-  localStorage.setItem('lang', l);
-  document.getElementById('lang-en').classList.toggle('active', l === 'en');
-  document.getElementById('lang-id').classList.toggle('active', l === 'id');
-  renderHero();
-  renderWeeks();
-  renderPills();
-  renderCards();
+/* ─── handlers ────────────────────────────────────────── */
+function setLang(l){
+  lang=l;localStorage.setItem('mlb-lang',l);
+  $('lg-en').classList.toggle('active',l==='en');
+  $('lg-id').classList.toggle('active',l==='id');
+  renderHero();renderWeeks();renderPills();renderCards();
 }
-
-function setTab(t) {
-  tab = t;
-  document.getElementById('tab-path').classList.toggle('active', t === 'path');
-  document.getElementById('tab-glossary').classList.toggle('active', t === 'glossary');
-  document.getElementById('view-path').classList.toggle('active', t === 'path');
-  document.getElementById('view-glossary').classList.toggle('active', t === 'glossary');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function setTab(t){
+  tab=t;
+  ['path','gloss'].forEach(v=>$('view-'+v).classList.toggle('active',v===t));
+  ['tab-path','tab-gloss'].forEach(b=>$(b).classList.toggle('active',b==='tab-'+t));
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-
-function setFilter(v) {
-  activeFilter = v;
-  renderPills();
-  renderCards();
+function togW(n){
+  openW=openW===n?null:n;renderWeeks();
+  if(openW===n)setTimeout(()=>{const el=$('wk-'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},60);
 }
-
-function jumpToTerm(name) {
-  setTab('glossary');
-  activeFilter = "all";
-  query = "";
-  document.getElementById("q").value = "";
-  renderPills();
-  renderCards();
-  const id = termId(name);
-  setTimeout(() => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.classList.add('flash');
-      setTimeout(() => el.classList.remove('flash'), 1500);
-    }
-  }, 150);
+function setLv(v){lvF=v;renderPills();renderCards();}
+function setWk(v){wkF=v;renderPills();renderCards();}
+function togEx(btn){
+  const ex=btn.nextElementSibling;
+  const open=ex.classList.toggle('open');
+  btn.textContent=open?S[lang].hex:S[lang].ex;
 }
-
-document.getElementById("q").addEventListener("input", e => {
-  query = e.target.value;
-  renderCards();
-});
-
-// Initialize
-document.getElementById('lang-en').classList.toggle('active', lang === 'en');
-document.getElementById('lang-id').classList.toggle('active', lang === 'id');
-renderHero();
-renderWeeks();
-renderPills();
-renderCards();
+function jumpToTerm(name){
+  setTab('gloss');lvF='all';wkF='all';q='';$('q').value='';
+  renderPills();renderCards();
+  const id=tid(name);
+  setTimeout(()=>{
+    const el=$(id);
+    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1500);}
+  },150);
+}
+$('q').addEventListener('input',e=>{q=e.target.value;renderCards();});
+$('lg-en').classList.toggle('active',lang==='en');
+$('lg-id').classList.toggle('active',lang==='id');
+renderHero();renderWeeks();renderPills();renderCards();
 </script>
 </body>
 </html>
